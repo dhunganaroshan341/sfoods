@@ -1,0 +1,31 @@
+<section class="home-main-slider owl-carousel owl-theme">
+  {{ home_banner_images }}
+  {{ if first }}
+  <div class="item">
+    <div class="video-responsive">
+      <video src="{{url}}" width="100%" height="1080" loop autoplay playsinline muted></video>
+    </div>
+  </div>
+  {{else}}
+
+  <div class="item">
+    <img src="{{url}}" alt="{{alt}}">
+  </div>
+  {{ /if }}
+
+  {{ /home_banner_images }}
+
+  <!-- <div class="item">
+        <div class="video-responsive">
+            <video src="/sujal_assets/videos/chocofun-1920-1080.mp4" width="100%" height="1080" loop autoplay
+                playsinline muted></video>
+        </div>
+    </div>
+    <div class="item">
+        <img src="/sujal_assets/images/Chocofun-Big-yellow.jpg" alt="">
+    </div>
+    <div class="item">
+        <img src="/sujal_assets/images/Chocofun-Rolls-slider.jpg" alt="">
+    </div> -->
+</section>
+<!-- end slider -->

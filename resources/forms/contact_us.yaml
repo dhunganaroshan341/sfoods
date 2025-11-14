@@ -1,0 +1,10 @@
+title: 'Contact us'
+email:
+  -
+    to: feedback@sujal.com.np
+    subject: 'Contact Us'
+    html: emailTemplate/contact
+  -
+    to: info@realminfotek.com
+    subject: 'Contact Us'
+    html: emailTemplate/contact

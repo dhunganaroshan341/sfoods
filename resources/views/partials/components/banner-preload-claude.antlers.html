@@ -1,0 +1,146 @@
+<section class="home-main-slider owl-carousel owl-theme">
+    {{ home_banner_images }}
+    {{ if first }}
+    <div class="item">
+        <div class="video-responsive">
+            <div class="video-preloader">
+                <div class="video-loader-circle"></div>
+                <img src="/sujal_assets/images/preloader.png" alt="Loading" class="video-loader-icon">
+            </div>
+            <video src="{{url}}" width="100%" height="1080" loop autoplay playsinline muted preload="auto"></video>
+        </div>
+    </div>
+    {{else}}
+    <div class="item">
+        <img src="{{url}}" alt="{{alt}}">
+    </div>
+    {{ /if }}
+    {{ /home_banner_images }}
+</section>
+
+<style>
+    /* Fixed height to prevent layout shift */
+    .home-main-slider {
+        height: 80vh;
+        /* Fixed, not min-height */
+        overflow: hidden;
+    }
+
+    .home-main-slider .item {
+        height: 80vh;
+        /* Fixed height */
+    }
+
+    .video-responsive {
+        position: relative;
+        background: #ffffff;
+        height: 80vh;
+        /* Fixed height */
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .video-responsive video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Video preloader */
+    .video-preloader {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        transition: opacity 0.5s ease;
+    }
+
+    .video-preloader.loaded {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .video-loader-icon {
+        width: 80px;
+        height: 80px;
+        z-index: 2;
+        position: relative;
+        object-fit: contain;
+    }
+
+    .video-loader-circle {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border: 4px solid transparent;
+        border-top: 4px solid #e60000;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Mobile - Fixed height */
+    @media (max-width: 768px) {
+
+        .home-main-slider,
+        .home-main-slider .item,
+        .video-responsive {
+            height: 250px;
+            /* Fixed, not min-height */
+        }
+
+        .video-loader-icon {
+            width: 60px;
+            height: 60px;
+        }
+
+        .video-loader-circle {
+            width: 90px;
+            height: 90px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const videos = document.querySelectorAll('.video-responsive video');
+
+        videos.forEach(function (video) {
+            const preloader = video.parentElement.querySelector('.video-preloader');
+
+            video.addEventListener('canplay', function () {
+                if (preloader) {
+                    preloader.classList.add('loaded');
+                    setTimeout(function () {
+                        preloader.remove();
+                    }, 500);
+                }
+            });
+
+            setTimeout(function () {
+                if (preloader && !preloader.classList.contains('loaded')) {
+                    preloader.classList.add('loaded');
+                    setTimeout(function () {
+                        preloader.remove();
+                    }, 500);
+                }
+            }, 3000);
+        });
+    });
+</script>

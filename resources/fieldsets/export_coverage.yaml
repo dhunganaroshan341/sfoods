@@ -1,0 +1,56 @@
+title: 'Export Coverage'
+fields:
+  -
+    handle: coverage_title
+    field:
+      input_type: text
+      antlers: false
+      display: 'Coverage Title'
+      type: text
+      icon: text
+      listable: hidden
+      instructions_position: above
+      read_only: false
+  -
+    handle: coverage_description
+    field:
+      theme: material
+      mode: htmlmixed
+      mode_selectable: false
+      indent_type: tabs
+      indent_size: 4
+      key_map: default
+      line_numbers: true
+      line_wrapping: true
+      display: 'Coverage Description'
+      type: code
+      icon: code
+      listable: hidden
+      instructions_position: above
+      read_only: false
+  -
+    handle: coverage_image
+    field:
+      mode: list
+      container: assets
+      restrict: false
+      allow_uploads: true
+      show_filename: true
+      max_files: 1
+      display: 'Coverage Image'
+      type: assets
+      icon: assets
+      listable: hidden
+      instructions_position: above
+      read_only: false
+      validate:
+        - image
+  -
+    handle: coverage_link
+    field:
+      display: 'Coverage Link'
+      type: link
+      icon: link
+      listable: hidden
+      instructions_position: above
+      read_only: false

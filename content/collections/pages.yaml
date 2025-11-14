@@ -1,0 +1,10 @@
+title: Pages
+template: brands/show
+layout: layout
+revisions: false
+route: '{parent_uri}/{slug}'
+date: true
+sort_dir: asc
+structure:
+  root: true
+  slugs: true

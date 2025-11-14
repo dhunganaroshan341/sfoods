@@ -1,0 +1,13 @@
+cloud_channel: '6'
+defaults:
+  -
+    name: Default
+    configuration: |-
+      {
+          "height" : 500,
+          "menuBar" : "tools",
+      	"plugins": ["code"],
+      	"toolbar" : "undo redo | bold italic backcolor | help | code"	
+      }
+    type: configuration
+    enabled: true

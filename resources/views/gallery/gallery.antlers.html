@@ -1,0 +1,607 @@
+<style>
+    .gallery-slider .item h4{
+        padding-top: 10px;
+        text-align: center;
+            font-size: 20px;
+    }
+      .n-audio-player {
+            margin-bottom: 0.4em;
+        }
+
+        .controlColorClass {
+            color: #808080
+        }
+
+        .textColorClass {
+            color: #000
+        }
+
+        .backColorClass {
+            background-color: #FFF
+        }
+
+        .sliderColorClass {
+            background-color: #D9D9D9
+        }
+
+        .progressColorClass {
+            background-color: #808080
+        }
+
+        .altControlColorClass {
+            color: #080808
+        }
+
+        .altTextColorClass {
+            color: #F00
+        }
+
+        .altBackColorClass {
+            background-color: #fff
+        }
+
+        .altSliderColorClass {
+            background-color: #ccc
+        }
+
+        .altProgressColorClass {
+            background-color: #080808
+        }
+
+        /* Audio Player */
+        .audio-container {
+            font-size: 10px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            max-width: 33em;
+            min-width: 20em;
+            height: 4.6em;
+            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.07);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 2em;
+            padding-right: 2em;
+            border-radius: 0.333em;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .audio-container.tiny {
+            font-size: 6px !important;
+        }
+
+        .audio-container.tiny .controls {
+            font-family: sans-serif;
+            font-size: 1.66em;
+        }
+
+        .audio-container.small {
+            font-size: 8px !important;
+        }
+
+        .audio-container.medium {
+            font-size: 10px !important;
+        }
+
+        .audio-container.large {
+            font-size: 12px !important;
+        }
+
+        .audio-container .play-pause-btn {
+            display: none;
+            cursor: pointer;
+            width: 1em;    font-size: 14px;
+        }
+
+        .audio-container .slider {
+            flex-grow: 1;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .audio-container .slider .progress {
+            border-radius: inherit;
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .audio-container .slider .progress .pin {
+            height: 1.333em;
+            width: 1.333em;
+            border-radius: 0.667em;
+            position: absolute;
+            pointer-events: all;
+            box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.32);
+        }
+
+        .audio-container .controls {
+            font-family: sans-serif;
+            font-size: 1.333em;
+            line-height: 1.5em;
+            display: flex;
+            flex-grow: 1;
+            justify-content: space-between;
+            align-items: center;
+            margin :0 0.8em;
+        }
+
+        .audio-container .controls .slider {
+            margin-left: 0.8em;
+            margin-right: 0.8em;
+            border-radius: 0.167em;
+            height: 0.333em;
+        }
+
+        .audio-container .controls .slider .progress {
+            width: 0;
+            height: 100%;
+        }
+
+        .audio-container .controls .slider .progress .pin {
+            right: -0.667em;
+            top: -0.5em;
+        }
+
+        .audio-container .controls span {
+            cursor: default;
+        }
+
+        .audio-container .volume {
+            position: relative;
+        }
+
+        .audio-container .volume .volume-btn {
+            cursor: pointer;
+            width: 1em;
+                font-size: 16px;
+        }
+
+        .audio-container .volume .volume-controls {
+            width: 2em;
+            height: 10em;
+            background-color: rgba(0, 0, 0, 0.62);
+            border-radius: 0.583em;
+            position: absolute;
+            left: -0.25em;
+            bottom: 4.333em;
+            flex-direction: column;
+            align-items: center;
+            display: flex;
+        }
+
+        .audio-container .volume .volume-controls.hidden {
+            display: none;
+        }
+
+        .audio-container .volume .volume-controls .slider {
+            margin: 1em;
+            width: 0.5em;
+            border-radius: 0.25em;
+        }
+
+        .audio-container .volume .volume-controls .slider .progress {
+            bottom: 0;
+            height: 100%;
+            width: 0.5em;
+        }
+
+        .audio-container .volume .volume-controls .slider .progress .pin {
+            left: -0.417em;
+            top: -0.667em;    background: #ca0008;
+        }
+    </style>
+
+<section class="page-header" data-background="#f0efe9">
+    <div class="inner">
+        <h1>{{title}}</h1>
+    </div>
+    <!-- end inner -->
+</section>
+
+<section class="content-section widget-gallery">
+    <div class="container">
+        <div class="single-gallery-slider">
+            <div class="section-title">
+                <h2>TVC (Videos)</h2>
+            </div>
+            <div class="gallery-slider owl-carousel owl-theme">
+                {{youtube_iframe_repeater}}
+                <div class="item">
+                    <a href="{{iframe}}" data-fancybox>
+                        <!-- <iframe width="100%" height="300" src="{{iframe}}" title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe> -->
+                            <img src="{{ video_thumbnail_image }}" alt="{{ video_thumbnail_image:alt }}">
+                            <h4>{{title}}</h4>
+                    </a>
+                </div>
+                {{/youtube_iframe_repeater}}
+            </div>
+        </div>
+           <div class="single-gallery-slider jingle-section">
+            <div class="section-title">
+                <h2>Jingle</h2>
+            </div>
+            <div class="gallery-slider owl-carousel owl-theme">
+                {{jingle_repeater}}
+                <div class="item">
+                      <img src="{{image}}" alt="{{image:alt}}">
+                    <div class="audio-bg">
+                         <!-- <audio controls controlsList="nodownload">
+  <source src="{{music}}" type="audio/mpeg" class="jingle-music" volume="0.5">
+Your browser does not support the audio element.
+</audio> -->
+    <div class="n-audio-player"
+        data-src="{{music}}" data-size="medium"
+        data-backcolorclass="altBackColorClass" data-controlColorClass="altControlColorClass"
+        data-textColorClass="altTextColorClass" data-sliderColorClass="altSliderColorClass"
+        data-progressColorClass="altProgressColorClass"></div>
+<h4>{{music_title}}</h4>
+                        </div>
+                </div>
+                {{/jingle_repeater}}
+            </div>
+        </div>
+        <div class="single-gallery-slider">
+            <div class="section-title">
+                <h2>Photo Gallery</h2>
+            </div>
+            <div class="gallery-slider owl-carousel owl-theme">
+
+                {{gallery_images_replicator}}
+                <div class="item">
+                    <a href="{{gallery_image}}" data-fancybox><img src="{{ gallery_image }}" alt="{{ gallery_image:alt }}">
+                     <h4>{{title}}</h4></a>
+                   
+                </div>
+                {{/gallery_images_replicator}}
+
+            </div>
+        </div>
+
+
+     
+    </div>
+</section>
+
+
+
+{{section:scripts}}
+
+
+<script>
+    $('.gallery-slider').owlCarousel({
+        loop: false,
+        margin: 20,
+        nav: true,
+        dots: false,
+        autoplay: true,
+        autoplayHoverPause:true,
+        animateOut: 'fadeOut',
+        navText: ["<i class='far fa-chevron-left'></i>", "<i class='far fa-chevron-right'></i>"],
+        responsive: {
+            0: {
+                items: 1
+            },
+            600: {
+                items: 2
+            },
+            700: {
+                items: 2
+            },
+            1000: {
+                items: 3
+            },
+            1200: {
+                items: 4
+            }
+        }
+    });
+</script>
+
+  <script>
+        $(function () {
+            window.AudioPlayer = function (control, sources, options) {
+                this.control = control;
+                options = options || AudioPlayer.defaults;
+                options = $.extend({
+                    size: 'medium',
+                    backColorClass: '',
+                    controlColorClass: '',
+                    sliderColorClass: '',
+                    progressColorClass: '',
+                    textColorClass: ''
+                }, options);
+                this.template = '<div class="audio-container"><div class="loading">\
+      <div class="fa fa-refresh fa-spin"></div>\
+    </div>\
+    <div class="play-pause-btn fa fa-play">\
+    </div>\
+    <div class="controls">\
+      <span class="current-time">0:00</span>\
+      <div class="slider" data-direction="horizontal">\
+        <div class="progress">\
+          <div class="pin" id="progress-pin" data-method="rewind"></div>\
+        </div>\
+      </div>\
+      <span class="total-time">0:00</span>\
+    </div>\
+    <div class="volume">\
+      <div class="volume-btn fa fa-volume-up">\
+      </div>\
+      <div class="volume-controls hidden">\
+        <div class="slider" data-direction="vertical">\
+          <div class="progress">\
+            <div class="pin" id="volume-pin" data-method="changeVolume"></div>\
+          </div>\
+        </div>\
+      </div>\
+    </div></div>';
+                this.AudioPlayer(sources, options);
+            };
+            window.AudioPlayer.prototype = {
+                AudioPlayer: function AudioPlayer(sources, options) {
+                    var self = this;
+                    self.draggableClasses = ['pin'];
+                    self.currentlyDragged = null;
+
+                    // Init related components
+                    self.$root = $(self.control);
+                    self.$player = $(self.template);
+                    self.$audio = $('<audio crossorigin></audio>');
+                    self.$loading = self.$player.find(".loading");
+                    self.$playpauseBtn = self.$player.find(".play-pause-btn");
+                    self.$progress = self.$player.find(".controls .progress");
+                    self.$sliders = self.$player.find(".slider");
+                    self.$pins = self.$player.find(".pin");
+                    self.$volumeBtn = self.$player.find(".volume-btn");
+                    self.$volumeControls = self.$player.find(".volume-controls");
+                    self.$volumeProgress = self.$player.find(".volume-controls .progress");
+                    self.$currentTime = self.$player.find(".current-time");
+                    self.$totalTime = self.$player.find(".total-time");
+
+                    // Assemble Player
+                    self.$root.append(self.$player);
+                    self.$root.append(self.$audio);
+
+                    // Setup classes
+                    if (self.$root.data("size")) {
+                        options.size = self.$root.data("size");
+                    }
+                    self.$player.addClass(options.size)
+                    // debugger
+                    if (self.$root.data("backcolorclass")) {
+                        options.backColorClass = self.$root.data("backcolorclass");
+                    }
+                    self.$player.addClass(options.backColorClass);
+
+                    if (self.$root.data("controlcolorclass")) {
+                        options.controlColorClass = self.$root.data("controlcolorclass");
+                    }
+                    self.$player.addClass(options.controlColorClass);
+
+                    if (self.$root.data("textcolorclass")) {
+                        options.textColorClass = self.$root.data("textcolorclass");
+                    }
+                    self.$currentTime.addClass(options.textcolorclass);
+                    self.$totalTime.addClass(options.textcolorclass);
+
+                    if (self.$root.data("slidercolorclass")) {
+                        options.sliderColorClass = self.$root.data("slidercolorclass");
+                    }
+                    self.$sliders.addClass(options.sliderColorClass);
+
+                    if (self.$root.data("progresscolorclass")) {
+                        options.progressColorClass = self.$root.data("progresscolorclass");
+                    }
+                    self.$progress.addClass(options.progressColorClass);
+                    self.$volumeProgress.addClass(options.progressColorClass);
+                    self.$pins.addClass(options.progressColorClass);
+
+                    // Setup sources
+                    if (self.$root.data("src")) {
+                        sources = self.$root.data("src");
+                    }
+                    sources = (sources && sources.constructor === String) ? [sources] : sources;
+                    $.each(sources, function (index, source) {
+                        self.$audio.append($('<source>').attr("src", source).attr("type", "audio/mpeg"));
+                    });
+
+                    // Audio Options
+                    if (self.$root.data("loop")) {
+                        options.loop = self.$root.data("loop");
+                    }
+                    if (options.loop) {
+                        self.$audio.attr("loop", "true");
+                    }
+                    if (self.$root.data("autoplay")) {
+                        options.autoplay = self.$root.data("autoplay");
+                    }
+                    if (options.autoplay) {
+                        self.$audio.attr("autoplay", "true");
+                    }
+
+                    // Player Events
+                    self.$playpauseBtn.on('click', function () {
+                        self.togglePlay();
+                    });
+                    self.$audio.on('timeupdate', function () {
+                        self.updateProgress();
+                    });
+                    self.$audio.on('volumechange', function () {
+                        self.updateVolume();
+                    });
+                    self.$audio.on('loadedmetadata', function () {
+                        self.$totalTime.text(self.formatTime(self.$audio[0].duration));
+                    });
+                    self.$audio.on('canplay', function () {
+                        self.makePlay();
+                    });
+                    self.$audio.on('ended', function () {
+                        self.$playPause.attr('d', 'M18 12L0 24V0');
+                        self.$audio[0].currentTime = 0;
+                    });
+                    self.$volumeBtn.on('click', function () {
+                        self.$volumeBtn.toggleClass('open');
+                        self.$volumeControls.toggleClass('hidden');
+                    });
+                    self.$sliders.each(function () {
+                        var pin = $(this).find('.pin');
+                        $(this).on('click', function (event) {
+                            self[pin.data('method')](event);
+                        });
+                    });
+
+                    // Window Events
+                    $(window).on('mousedown', function (event) {
+                        if (!self.isDraggable(event.target)) {
+                            self.$volumeBtn.removeClass('open');
+                            self.$volumeControls.addClass('hidden');
+                            return false;
+                        };
+                        self.currentlyDragged = event.target;
+                        var handleMethod = self.currentlyDragged.dataset.method;
+                        $(window).on('mousemove.' + handleMethod, function (event) {
+                            self[handleMethod](event);
+                        });
+                        $(window).on('mouseup.' + handleMethod, function () {
+                            self.currentlyDragged = false;
+                            $(window).off('.' + handleMethod);
+                        });
+                    });
+                    $(window).on('resize', function () {
+                        self.directionAware();
+                    });
+                    self.directionAware();
+                },
+                isDraggable: function isDraggable(el) {
+                    var canDrag = false;
+                    var classes = Array.from(el.classList);
+                    this.draggableClasses.forEach(function (draggable) {
+                        if (classes.indexOf(draggable) !== -1) canDrag = true;
+                    });
+                    return canDrag;
+                },
+                getRangeBox: function getRangeBox(event) {
+                    var rangeBox = event.target;
+                    var el = this.currentlyDragged;
+                    if (event.type == 'click' && this.isDraggable(event.target)) {
+                        rangeBox = event.target.parentElement.parentElement;
+                    }
+                    if (event.type == 'mousemove') {
+                        rangeBox = el.parentElement.parentElement;
+                    }
+                    return rangeBox;
+                },
+                inRange: function inRange(event) {
+                    var rangeBox = this.getRangeBox(event);
+                    var rect = rangeBox.getBoundingClientRect();
+                    var direction = rangeBox.dataset.direction;
+                    if (direction == 'horizontal') {
+                        var min = rangeBox.offsetLeft;
+                        var max = min + rangeBox.offsetWidth;
+                        if (event.clientX < min || event.clientX > max) return false;
+                    } else {
+                        var min = rect.top;
+                        var max = min + rangeBox.offsetHeight;
+                        if (event.clientY < min || event.clientY > max) return false;
+                    }
+                    return true;
+                },
+                updateProgress: function updateProgress() {
+                    var current = this.$audio[0].currentTime;
+                    var percent = current / this.$audio[0].duration * 100;
+                    this.$progress.css('width', percent + '%');
+                    this.$currentTime.text(this.formatTime(current));
+                },
+                updateVolume: function updateVolume() {
+                    this.$volumeProgress.css('height', this.$audio[0].volume * 100 + '%');
+                    if (this.$audio[0].volume >= 0.5) {
+                        this.$volumeBtn.addClass("fa-volume-up");
+                        this.$volumeBtn.removeClass("fa-volume-off");
+                        this.$volumeBtn.removeClass("fa-volume-down");
+                    } else if (this.$audio[0].volume < 0.5 && this.$audio[0].volume > 0.05) {
+                        this.$volumeBtn.addClass("fa-volume-down");
+                        this.$volumeBtn.removeClass("fa-volume-up");
+                        this.$volumeBtn.removeClass("fa-volume-off");
+                    } else if (this.$audio[0].volume <= 0.05) {
+                        this.$volumeBtn.addClass("fa-volume-off");
+                        this.$volumeBtn.removeClass("fa-volume-up");
+                        this.$volumeBtn.removeClass("fa-volume-down");
+                    }
+                },
+                getCoefficient: function getCoefficient(event) {
+                    var slider = this.getRangeBox(event);
+                    var rect = slider.getBoundingClientRect();
+                    var K = 0;
+                    if (slider.dataset.direction == 'horizontal') {
+                        var offsetX = event.clientX - slider.offsetLeft;
+                        var width = slider.clientWidth;
+                        K = offsetX / width;
+                    } else if (slider.dataset.direction == 'vertical') {
+                        var height = slider.clientHeight;
+                        var offsetY = event.clientY - rect.top;
+                        K = 1 - offsetY / height;
+                    }
+                    return K;
+                },
+                rewind: function rewind(event) {
+                    if (this.inRange(event)) {
+                        if (this.$audio[0].currentTime)
+                            this.$audio[0].currentTime = this.$audio[0].duration * this.getCoefficient(event);
+                    }
+                },
+                changeVolume: function changeVolume(event) {
+                    if (this.inRange(event)) {
+                        this.$audio[0].volume = this.getCoefficient(event);
+                    }
+                },
+                formatTime: function formatTime(time) {
+                    var min = Math.floor(time / 60);
+                    var sec = Math.floor(time % 60);
+                    return min + ':' + (sec < 10 ? '0' + sec : sec);
+                },
+                togglePlay: function togglePlay() {
+                    if (this.$audio[0].paused) {
+                        this.$playpauseBtn.addClass("fa-pause");
+                        this.$playpauseBtn.removeClass("fa-play");
+                        this.$audio[0].play();
+                    } else {
+                        this.$playpauseBtn.addClass("fa-play");
+                        this.$playpauseBtn.removeClass("fa-pause");
+                        this.$audio[0].pause();
+                    }
+                },
+                makePlay: function makePlay() {
+                    this.$playpauseBtn.show();
+                    this.$loading.hide();
+                },
+                directionAware: function directionAware() {
+                    if (window.innerHeight < 250) {
+                        this.$volumeControls.css('bottom', '-4.5em');
+                        this.$volumeControls.css('left', '4.5em');
+                    } else if (this.$player.offsetTop < 154) {
+                        this.$volumeControls.css('bottom', '-13.667em');
+                        this.$volumeControls.css('left', '-0.25em');
+                    } else {
+                        this.$volumeControls.css('bottom', '4.333em');
+                        this.$volumeControls.css('left', '-0.25em');
+                    }
+                }
+            };
+            window.AudioPlayer.defaults = {
+                size: 'medium',
+                backColorClass: 'backColorClass',
+                controlColorClass: 'controlColorClass',
+                sliderColorClass: 'sliderColorClass',
+                progressColorClass: 'progressColorClass',
+                textColorClass: 'textColorClass'
+            };
+            $(".n-audio-player").each(function (index, player) {
+                new AudioPlayer(player);
+            });
+        })
+
+    </script>
+{{/section:scripts}}

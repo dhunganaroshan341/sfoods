@@ -1,0 +1,188 @@
+<section class="page-header" data-background="#f0efe9">
+    <div class="inner">
+        <h1>{{title}}</h1>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div id="places-map">
+                    <div class="map animate-fade-in">
+                        <img src="{{image}}" alt="Map of Western Union Locations" width="903" height="452" />
+                        <div class="map-pins">
+                            <a class="map-location-marker marker-usa tooltip" data-map-title="USA" data-map-link="usa"
+                                data-map-image="usa.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10045/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-canada tooltip" data-map-title="Canada"
+                                data-map-link="canada" data-map-image="canada.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10045/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-mexico tooltip" data-map-title="Mexico"
+                                data-map-link="mexico" data-map-image="mexico.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10041/jobsearch.ftl?&src=CWS-10230"></a>
+                            <!-- To do -->
+                            <a class="map-location-marker marker-republic-of-benin tooltip"
+                                data-map-title="Republic of Benin" data-map-link="republic-of-benin"
+                                data-map-image="republic-of-benin.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10042/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-hong-kong tooltip" data-map-title="Hong Kong"
+                                data-map-link="hong-kong" data-map-image="hong-kong.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10044/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-china tooltip" data-map-title="China"
+                                data-map-link="china" data-map-image="china.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10044/jobsearch.ftl?&src=CWS-10230"></a>
+                            <!-- To do -->
+                            <a class="map-location-marker marker-middle-east tooltip" data-map-title="Middle East"
+                                data-map-link="middle-east" data-map-image="middle-east.jpeg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10044/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-india tooltip" data-map-title="India"
+                                data-map-link="india" data-map-image="india.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-japan tooltip" data-map-title="Japan"
+                                data-map-link="japan" data-map-image="japan.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-australia tooltip" data-map-title="Australia"
+                                data-map-link="australia" data-map-image="australia.jpg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+                            <a class="map-location-marker marker-new-zeland tooltip" data-map-title="New Zeland"
+                                data-map-link="new-zeland" data-map-image="new-zeland.jpeg"
+                                data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="breif-desc small-height ck-description">
+                    {{description}}
+                </div>
+                <button type="button" class="btn custom-button mt-5" data-bs-toggle="modal" data-bs-target="#exportform">
+                    Get Inquiry
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{{section:modal}}
+
+
+ <div class="modal fade map-modal" id="exportform" tabindex="-1" aria-labelledby="exportformLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exportformLabel">EXPORT INQUIRY FORM</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    {{ form:create in="export_inquiry" class="hf-form export-form" method="POST" }}
+                    <!-- <form class="hf-form export-form" action="" method="post" name="export"> -->
+                        <div class="alert alert-success export-success d-none" role="alert">
+                                Thank you! your form has been submitted.
+                        </div>
+                        <div class="alert alert-danger export-danger d-none" role="alert">
+                               Something went wrong!!
+                        </div>
+                        <div class="row ml-0 mr-0">
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="name" id="name" placeholder="Name *"
+                                    required="">
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="present_distribution_infrastructure" id="pdi"
+                                    placeholder="Present Distribution Infrastructure">
+                            </div>
+                        </div>
+                        <div class="row ml-0 mr-0">
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="company_name" id="c-name"
+                                    placeholder="Company Name *" required="">
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="company_address" id="c-address"
+                                    placeholder="Company Address *" required="">
+                            </div>
+                        </div>
+                        <div class="row ml-0 mr-0">
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="city" id="city" placeholder="City">
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="country" id="country" placeholder="Country">
+                            </div>
+                        </div>
+                        <div class="row ml-0 mr-0">
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="phone" id="phone"
+                                    data-inputmask="'mask': '021-999999'" placeholder="Phone">
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="cell_number" id="cell-no"
+                                    data-inputmask="'mask': '0399-9999999'" placeholder="Cell No *" required="">
+                            </div>
+                        </div>
+                        <div class="row ml-0 mr-0">
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="email" name="email" id="email" placeholder="Email *"
+                                    required="">
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <input class="hf-input" type="text" name="website" id="website" placeholder="Website">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <input class="hf-input" type="text" name="subject" id="subject" placeholder="Subject *"
+                                required="">
+                        </div>
+                        <div class="col-12">
+                            <textarea class="hf-input" name="detail" id="message" cols="30" rows="10"
+                                placeholder="Details"></textarea>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button type="submit" class="hf-btn white-bg" id="formSend">Submit</button>
+                        </div>
+                        <input type="hidden" name="_task" id="_task" value="EXPORT">
+                    <!-- </form> -->
+
+                    {{/form:create}}
+                </div>
+            </div>
+        </div>
+    </div>
+{{/section:modal}}
+
+{{section:scripts}}
+
+<script>
+$(function() {
+    $.ajaxSetup({
+        headers: { 'X-CSRF-TOKEN': $('input[name="_token"]').val() }
+    });
+
+
+    var form = $('.export-form');
+
+    form.submit(function(e) {
+        e.preventDefault();
+        var formData = $(form).serialize();
+        $.ajax({
+            url: form.attr('action'),
+            method:"POST",
+            data: formData,
+             })
+            .done(function() {
+                $('.export-success').removeClass('d-none');
+                 form.find("input[type=text], textarea, input[type=email]").val("");
+            })
+
+            .fail(function() {
+                $('.export-danger').removeClass('d-none');
+                console.log('error');
+            });
+
+        return false;
+    });
+})
+</script>
+{{/section:scripts}}

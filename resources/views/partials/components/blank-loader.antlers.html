@@ -1,0 +1,27 @@
+<!-- ✅ Blank Loader Component -->
+<div id="blank-screen"></div>
+
+<style>
+    #blank-screen {
+        position: fixed;
+        inset: 0;
+        background: #ffffff;
+        /* or #000000 for black */
+        z-index: 9998;
+        /* Just below preloader if you use both */
+        opacity: 1;
+        transition: opacity 0.4s ease;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const blank = document.getElementById("blank-screen");
+        setTimeout(() => {
+            if (blank) {
+                blank.style.opacity = "0";
+                setTimeout(() => blank.remove(), 400);
+            }
+        }, 2000); // Show for 2 seconds
+    });
+</script>

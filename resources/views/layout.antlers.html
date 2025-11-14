@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="{{ site:short_locale }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="p:domain_verify" content="daec2b1368bff228a1dba60ff07a724a"/>
+    <meta name="google-site-verification" content="4tA60-HTNMkH_3AqXPlcQ9faAS0GV8Q-s2JXPNb9wiE" /> 
+    <meta name="ahrefs-site-verification" content="315b696ff299df75550b587b518ade36a35fe5adcc5045e5200780fd6bcbc45e">
+
+    <link href="/sujal_assets/ico/favicon.ico" rel="shortcut icon">
+
+
+    {{ seotamic }}
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.7.1/slick.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+    <link rel="stylesheet" href="/sujal_assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/sujal_assets/css/odometer.min.css">
+    <link rel="stylesheet" href="/sujal_assets/css/fancybox.min.css">
+    <link rel="stylesheet" href="/sujal_assets/css/swiper.min.css">
+    <link rel="stylesheet" href="/sujal_assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="/sujal_assets/css/style.css?v=ADS0WZTST77">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NN49K4P');</script>
+<!-- End Google Tag Manager -->
+<style>
+    #places-map h4{
+        text-align:center;
+    }
+    .news-blog-wrap .content-box {
+        height: 170px;
+    }
+    .news-blog-wrap .content-box {
+        height: 100px;
+    }
+    p{
+	text-align:justify;
+}
+
+    @media only screen and (max-width: 767px){
+         .news-blog-wrap .content-box {
+            height: unset !important;
+        }
+    }
+    @media only screen and (max-width: 1199px), only screen and (max-device-width: 1199px) {
+        .exhibition-box .content-box h4 {
+            font-size: 18px;
+        }
+        .exhibition-box.is-inview .img {
+            min-height: 140px !important;
+        }
+        .news-blog-wrap .content-box {
+            height: 110px;
+        }
+    }
+    @media only screen and (max-width: 1024px){
+        .exhibition-box.is-inview .img {
+            min-height: 135px !important;
+        }
+        .news-blog-wrap .section-title {
+            margin-bottom:unset;
+        }
+    }
+    @media only screen and (max-width: 767px){
+        .exhibition-box.is-inview .img {
+            min-height: 220px !important;
+        }
+    }
+     @media only screen and (max-width: 525px){
+        .exhibition-box.is-inview .img {
+            min-height: 180px !important;
+        }
+        .description-content {
+            max-width: 1030px;
+            margin: 30px 15px;
+        }
+        .bg-grey-news-wrap {
+            padding: 30px 15px !important;
+        }
+        .bg-white-blogs-wrap {
+            padding: 30px 15px !important;
+        }
+    }
+</style>
+</head>
+
+<body>
+  
+    {{yield:page_loader}}
+    <div class="preloader" id="preloader">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" version="1.1">
+            <path
+                d="M0,0 C305.333333,0 625.333333,0 960,0 C1294.66667,0 1614.66667,0 1920,0 L1920,1080 C1614.66667,1080 1294.66667,1080 960,1080 C625.333333,1080 305.333333,1080 0,1080 L0,0 Z">
+            </path>
+        </svg>
+        <div class="inner">
+            <canvas class="progress-bar" id="progress-bar" width="200" height="200"></canvas>
+            <figure><img src="{{ company_global_var:loading_image }}" alt="Image"></figure>
+            <small>Loading</small>
+        </div>
+        <!-- end inner -->
+    </div>
+    <!-- end preloder -->
+    <style>
+        .navbar-nav .nav-link {
+    font-family: "Playfair Display", serif;
+    letter-spacing: 0.8px;
+    font-weight:600;
+    color: #ca0008 !important;
+    transition:0.3s ease;
+}       
+.navbar-nav .nav-link:hover {
+    color: #570860 !important;
+}
+.nav-item.dropdown:hover > .dropdown-menu {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+    .dropdown-menu>li:hover>.submenu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        top:-11px;
+    }
+ul.dropdown-menu {
+    display: none;
+    margin:unset;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+.submenu.dropdown-menu {
+    display: none;
+    margin:unset;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+.dropdown-item:hover > .submenu.dropdown-menu {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+.footer {
+  padding-top: 60px;
+  text-align:left;
+}
+.footer .address{
+  display: flex;
+  flex-flow: column;
+  gap: 10px;
+}
+.footer .widget-title {
+    width: 100%;
+    font-family: "Playfair Display", serif;
+    letter-spacing: 0.8px;
+    margin-bottom:20px;
+}
+.footer .widget-title:after {
+    margin:unset;
+}
+.footer .address img{
+  margin-right:7px;
+  height:20px;
+}
+.newsletter-box .form .inner {
+   padding: unset;
+   margin-top:20px;
+}
+.footer [class*="col-"]:not(:last-child) {
+  border-right: unset;
+}
+.footer .footer-bottom {
+  border-top: unset;
+  background-color:#ffc3c8;
+  margin-top: 50px;
+}
+
+    </style>
+     <div class="page-transition">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" version="1.1">
+            <path
+                d="M0,0 C305.333333,0 625.333333,0 960,0 C1294.66667,0 1614.66667,0 1920,0 L1920,1080 C1614.66667,980 1294.66667,930 960,930 C625.333333,930 305.333333,980 0,1080 L0,0 Z">
+            </path>
+        </svg>
+    </div>
+    <div class="smooth-scroll">
+        <div class="section-wrapper" data-scroll-section>
+            <header class="header-section">
+                <nav class="navbar navbar-expand-lg navbar-light">
+                    <div class="logo m-auto"> <a href="/"> <img src="{{ company_global_var:logo }}" alt="Image"> </a>
+                    </div>
+                    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbar-content">
+                        <div class="hamburger-toggle">
+                            <div class="hamburger">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbar-content">
+                        <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+                            {{ nav:home }}
+                            <li class="nav-item dropdown">
+                                <a href="{{ url }}" {{ if new_tab }} target="_blank" {{/if}} {{ if !children }} class="nav-link" {{ else }}
+                                    class="nav-link dropdown-toggle" href="javascript:void(0)" data-bs-toggle="dropdown"
+                                    {{ /if }}>{{ title }} </a>
+                                {{ if children }}
+                                
+                                <ul class="dropdown-menu">
+                                    {{ children }}
+                                    <li>
+                                        <a href="{{ url }}" class="dropdown-item" {{ if new_tab }} target="_blank" {{ /if }}>{{ title }}</a>
+                                       {{ if children }}
+                                        <ul class="submenu dropdown-menu">
+                                            {{ partial:partials/nav/navbar use_context="true" }}
+
+                                        </ul>
+                                        {{ endif }}
+                                    </li>
+                                    {{ /children }}
+                                </ul>
+                                
+                                {{ /if }}
+                            </li>
+                            {{ /nav:home }}
+                            <!-- <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0)" data-bs-toggle="dropdown">
+                                    About
+                                    Us
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" href="about.html">About Sujal Foods</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="history.html">Our History</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="chairmain-message.html">Message From The
+                                            Chairmain</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0)" data-bs-toggle="dropdown">
+                                    Brands
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li> <a class="dropdown-item" href="product-detail.html"> Wafer </a>
+                                        <ul class="submenu dropdown-menu">
+                                            <li><a class="dropdown-item" href="product-detail.html">Chocofun</a></li>
+                                            <li><a class="dropdown-item" href="chocofun-biggun.html">Chocofun Bigfun</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href="chocofun-rolls.html">Chocofun Rolls
+                                                    (Box)</a></li>
+                                            <li><a class="dropdown-item" href="chocofun-rolls.html">Chocofun Rolls</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href="smiley.html">Chocofun Smiley</a></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="product-detail.html" class="dropdown-item dropdown-toggle"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside">Candy</a>
+                                        <ul class="submenu dropdown-menu">
+                                            <li><a class="dropdown-item" href="product-detail.html">Lactofun</a></li>
+                                            <li><a class="dropdown-item" href="product-detail.html">Mango Tart</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href="product-detail.html">Fresho</a></li>
+                                            <li><a class="dropdown-item" href="product-detail.html">Rasilo</a></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="product-detail.html" class="dropdown-item dropdown-toggle"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside">Toffee</a>
+                                        <ul class="submenu dropdown-menu">
+                                            <li><a class="dropdown-item" href="product-detail.html">Eclairs</a></li>
+                                            <li><a class="dropdown-item" href="product-detail.html">Love Birds</a></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="product-detail.html" class="dropdown-item dropdown-toggle"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside">Lollypop</a>
+                                        <ul class="submenu dropdown-menu">
+                                            <li><a class="dropdown-item" href="product-detail.html">Smart lollypop</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="product-detail.html" class="dropdown-item dropdown-toggle"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside">Gum</a>
+                                        <ul class="submenu dropdown-menu">
+                                            <li><a class="dropdown-item" href="product-detail.html">Bubbly</a></li>
+                                            <li><a class="dropdown-item" href="product-detail.html">Sujal Gum</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="production-quality.html">Production & Quality</a>
+                            </li> -->
+                        </ul>
+
+                        <div class="ms-auto">
+                            <!-- <div class="search-button"> <i class="far fa-search"></i> </div> -->
+                            <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+                                {{ nav:main_right_navigation }}
+                                <li class="nav-item dropdown">
+                                    <a href="{{ url }}" {{ if new_tab }} target="_blank" {{/if}} {{ if !children }} class="nav-link" {{ else }}
+                                        class="nav-link dropdown-toggle" href="javascript:void(0)"
+                                        data-bs-toggle="dropdown" {{ /if }}>{{ title }} </a>
+                                    {{ if children }}
+                                    <ul class="dropdown-menu">
+                                        {{ children }}
+                                        <li><a href="{{ url }}" class="dropdown-item" {{ if new_tab }} target="_blank" {{/if}}>{{ title }}</a></li>
+                                        {{ /children }}
+                                    </ul>
+                                    {{ /if }}
+                                </li>
+                                {{ /nav:main_right_navigation }}
+                            </ul>
+                            <!--
+                            <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="javascript:void(0)"
+                                        data-bs-toggle="dropdown">
+                                        CSR
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="CSR-1.html">CSR 1</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="CSR-2.html">CSR 2</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="javascript:void(0)"
+                                        data-bs-toggle="dropdown">
+                                        Media
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="news.html">News</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="recent-product-launch.html">Recent
+                                                Campagin/Product Launch</a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="career.html">Career</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="contact.html">Reach Us</a>
+                                </li>
+
+                            </ul> -->
+                        </div>
+                    </div>
+                </nav>
+                <!-- end navbar -->
+
+                <div class="mobile-nav">
+                    <input type="checkbox" id="hamburger-checkbox" />
+                    <label class="hamburger-icon" for="hamburger-checkbox">
+                        <span></span>
+                       <div class="logo m-auto"> <a href="/"> <img src="{{ company_global_var:logo }}" alt="Image"> </a>
+                    </div>
+                    </label>
+                    <nav class="nav" role="navigation">
+                        <ul class="nav__list">
+                             {{ nav:home }}
+                              <li>
+                             {{ if !children }}
+                                    <a href="{{ url }}" {{ if new_tab }} target="_blank" {{/if}}>{{title}}</a>
+                                {{else}}
+                                <input id="group-{{index }}" type="checkbox" hidden />
+                                <label for="group-{{index }}"><span class="fa fa-angle-right"></span>{{title}}</label>
+                                <ul class="group-list">
+                                      {{ children }}
+                                        <li>
+                                       {{ if !children }}
+                                                <a href="{{ url }}" {{ if new_tab }} target="_blank" {{ /if }}>{{title}}</a>
+                                        {{ else }}
+                                              
+                                            <input id="sub-group-{{index }}" type="checkbox" hidden />
+                                            <label for="sub-group-{{index }}"><span class="fa fa-angle-right"></span>{{title}}</label>
+                                           {{ if children }}
+                                            <ul class="sub-group-list">
+                                                  {{ partial:partials/nav/mobile-navbar use_context="true" }}
+                                            </ul>
+                                             {{ /if }}
+                                      
+                                        {{/if}}
+                                        </li>    
+                                     {{ /children }}
+                                </ul>
+                                {{/if}}
+                                </li>
+                            {{ /nav:home }}
+                             {{ nav:main_right_navigation }}
+                              <li>
+                             {{ if !children }}
+                                    <a href="{{ url }}" {{ if new_tab }} target="_blank" {{/if}}>{{title}}</a>
+                                {{else}}
+                                <input id="group-0{{index }}" type="checkbox" hidden />
+                                <label for="group-0{{index }}"><span class="fa fa-angle-right"></span>{{title}}</label>
+                                <ul class="group-list">
+                                      {{ children }}
+                                        <li>
+                                       {{ if !children }}
+                                                <a href="{{ url }}" {{ if new_tab }} target="_blank" {{/if}}>{{title}}</a>
+                                        {{ else}}
+                                              
+                                            <input id="sub-group-0{{index }}" type="checkbox" hidden />
+                                            <label for="sub-group-0{{index }}"><span class="fa fa-angle-right"></span>{{title}}</label>
+                                            <ul class="sub-group-list">
+                                                <li><a  href="{{ url }}" {{ if new_tab }} target="_blank" {{/if}}>{{title}}</a></li>
+                                            </ul>
+                                        {{/if}}
+                                        </li>    
+                                     {{ /children }}
+                                </ul>
+                                {{/if}}
+                                  </li>
+                            {{ /nav:main_right_navigation }}
+                            
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+
+            {{ template_content }}
+
+
+            <footer class="footer" data-background="#fee9ea">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="footer-logo">
+                                <a href="/"> <img class="footer-logo" src="{{ company_global_var:logo }}"
+                                        alt="Image">
+                                </a>
+                                <h6>{{ company_global_var:certification_detail }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <h6 class="widget-title">JOIN OUR MAILING LIST</h6>
+                            <div class="newsletter-box">
+                                <div class="form">
+                                    <small>Be the first to know about special promotions and holiday products!</small>
+                                  {{ form:create in="subcribe" class="hf-form subcribe-form" method="POST" }}
+                                    <div class="inner">
+                                        <input type="email" placeholder="Enter your e-mail address" name="email" required>
+                                        <input type="submit" value="SUBSCRIBE">
+                                    </div>
+                                     <div class="alert alert-success subcribe-success d-none" role="alert">
+                                        Thank you!
+                                    </div>
+                                     <div class="alert alert-danger subcribe-danger d-none" role="alert">
+                                        Invalid Email
+                                    </div>
+                                    {{ /form:create}}
+                                    <!-- <small>Will be used in accordance with our <a href="#">Privacy Policy</a></small> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <h6 class="widget-title">FEEL FREE TO CONTACT US</h6>
+                            <address class="address">
+                                <span><img src="../images/map-pin.svg" /> {{ company_global_var:corporate_address }}</span>
+                                <span>
+                                    <img src="../images/phone-call.svg" />{{
+                                    company_global_var:corporate_number }}
+                                    <br></span>
+                                <span>
+                                    <img src="../images/mail.svg" />
+                                    <a href="mailto:{{ company_global_var:corporate_email }}">{{
+                                        company_global_var:corporate_email }}</a>
+                                </span>
+                            </address>
+                            <!-- <h6 class="widget-title">JOIN OUR LITTLE <br>
+                COMMUNITY</h6>
+              <ul class="social-media">
+                <li><a href="#" target="_blank"><i class="fab fa-facebook-f"></i> </a></li>
+                <li><a href="#" target="_blank"><i class="fab fa-instagram"></i> </a></li>
+                <li><a href="#" target="_blank"><i class="fab fa-twitter"></i> </a></li>
+                <li><a href="#" target="_blank"><i class="fab fa-youtube"></i> </a></li>
+              </ul> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="container"> <span class="copyright">Copyright © 2022 Sujal Foods Pvt. Ltd. All right
+                            reserved.</span> <span class="creation">Developed by <a href="#" target="_blank">Realm
+                                Infotech</a></span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    {{yield:modal}}
+ 
+    <!-- JS FILES -->
+    <script src="/sujal_assets/js/jquery.min.js"></script>
+    <script src="/sujal_assets/js/bootstrap.min.js"></script>
+    <script src="/sujal_assets/js/gsap.min.js"></script>
+    <script src="/sujal_assets/js/locomotive-scroll.min.js"></script>
+    <script src="/sujal_assets/js/ScrollTrigger.min.js"></script>
+    <script src="/sujal_assets/js/kinetic-slider.js"></script>
+    <script src="/sujal_assets/js/fancybox.min.js"></script>
+    <script src="/sujal_assets/js/odometer.min.js"></script>
+    <script src="/sujal_assets/js/swiper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.7.1/slick.min.js"></script>
+    <script src="/sujal_assets/js/scripts.js?v=1"></script>
+
+    <script type="text/javascript">
+        $('.home-main-slider').owlCarousel({
+            loop: true,
+            nav: true,
+            dots: false,
+            autoplay: true,
+            autoHeight: true,
+            animateOut: 'fadeOut',
+            navText: ["<i class='far fa-chevron-left'></i>", "<i class='far fa-chevron-right'></i>"],
+            autoplayHoverPause: true,
+            autoplayTimeout: 10000,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 1
+                },
+                700: {
+                    items: 1
+                },
+                1000: {
+                    items: 1
+                },
+                1200: {
+                    items: 1
+                }
+            }
+        });
+        $('.brands-slider').owlCarousel({
+            loop: true,
+            margin: 20,
+            nav: true,
+            dots: false,
+            autoplay: true,
+            animateOut: 'fadeOut',
+            navText: ["<i class='far fa-chevron-left'></i>", "<i class='far fa-chevron-right'></i>"],
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 1
+                },
+                700: {
+                    items: 1
+                },
+                1000: {
+                    items: 1
+                },
+                1200: {
+                    items: 1
+                }
+            }
+        });
+    </script>
+
+    <!-- https://codepen.io/typo3-freelancer/pen/poEvyGj -->
+
+    <script>
+        $(document).ready(function () {
+            $('.timeline-nav').slick({
+                slidesToShow: 12,
+                slidesToScroll: 1,
+                // asNavFor: '.timeline-slider',
+                centerMode: false,
+                focusOnSelect: false,
+                mobileFirst: true,
+                arrows: false,
+                infinite: false,
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 8,
+                        }
+                    },
+                    {
+                        breakpoint: 0,
+                        settings: {
+                            slidesToShow: 4,
+                            slidesToScroll: 2,
+                        }
+                    }
+                ]
+            });
+
+            $('.timeline-slider').slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                arrows: true,
+                prevArrow: "<button type='button' class='slick-prev pull-left'><i class='far fa-chevron-left'></i></button>",
+                nextArrow: "<button type='button' class='slick-next pull-right'><i class='far fa-chevron-right'></i></button>",
+                // asNavFor: '.timeline-nav',
+                centerMode: true,
+                cssEase: 'ease',
+                edgeFriction: 0.5,
+                mobileFirst: true,
+                autoplay: true,
+                autoplaySpeed: 5000,
+                speed: 500,
+                responsive: [
+                    {
+                        breakpoint: 0,
+                        settings: {
+                            centerMode: false
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            centerMode: true
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+           
+        });
+    </script>
+
+    <script>
+        // Generated by CoffeeScript 1.6.2
+        /*!
+        jQuery Waypoints - v2.0.5
+        Copyright (c) 2011-2014 Caleb Troughton
+        Licensed under the MIT license.
+        https://github.com/imakewebthings/jquery-waypoints/blob/master/licenses.txt
+        */
+        (function () { var t = [].indexOf || function (t) { for (var e = 0, n = this.length; e < n; e++) { if (e in this && this[e] === t) return e } return -1 }, e = [].slice; (function (t, e) { if (typeof define === "function" && define.amd) { return define("waypoints", ["jquery"], function (n) { return e(n, t) }) } else { return e(t.jQuery, t) } })(window, function (n, r) { var i, o, l, s, f, u, c, a, h, d, p, y, v, w, g, m; i = n(r); a = t.call(r, "ontouchstart") >= 0; s = { horizontal: {}, vertical: {} }; f = 1; c = {}; u = "waypoints-context-id"; p = "resize.waypoints"; y = "scroll.waypoints"; v = 1; w = "waypoints-waypoint-ids"; g = "waypoint"; m = "waypoints"; o = function () { function t(t) { var e = this; this.$element = t; this.element = t[0]; this.didResize = false; this.didScroll = false; this.id = "context" + f++; this.oldScroll = { x: t.scrollLeft(), y: t.scrollTop() }; this.waypoints = { horizontal: {}, vertical: {} }; this.element[u] = this.id; c[this.id] = this; t.bind(y, function () { var t; if (!(e.didScroll || a)) { e.didScroll = true; t = function () { e.doScroll(); return e.didScroll = false }; return r.setTimeout(t, n[m].settings.scrollThrottle) } }); t.bind(p, function () { var t; if (!e.didResize) { e.didResize = true; t = function () { n[m]("refresh"); return e.didResize = false }; return r.setTimeout(t, n[m].settings.resizeThrottle) } }) } t.prototype.doScroll = function () { var t, e = this; t = { horizontal: { newScroll: this.$element.scrollLeft(), oldScroll: this.oldScroll.x, forward: "right", backward: "left" }, vertical: { newScroll: this.$element.scrollTop(), oldScroll: this.oldScroll.y, forward: "down", backward: "up" } }; if (a && (!t.vertical.oldScroll || !t.vertical.newScroll)) { n[m]("refresh") } n.each(t, function (t, r) { var i, o, l; l = []; o = r.newScroll > r.oldScroll; i = o ? r.forward : r.backward; n.each(e.waypoints[t], function (t, e) { var n, i; if (r.oldScroll < (n = e.offset) && n <= r.newScroll) { return l.push(e) } else if (r.newScroll < (i = e.offset) && i <= r.oldScroll) { return l.push(e) } }); l.sort(function (t, e) { return t.offset - e.offset }); if (!o) { l.reverse() } return n.each(l, function (t, e) { if (e.options.continuous || t === l.length - 1) { return e.trigger([i]) } }) }); return this.oldScroll = { x: t.horizontal.newScroll, y: t.vertical.newScroll } }; t.prototype.refresh = function () { var t, e, r, i = this; r = n.isWindow(this.element); e = this.$element.offset(); this.doScroll(); t = { horizontal: { contextOffset: r ? 0 : e.left, contextScroll: r ? 0 : this.oldScroll.x, contextDimension: this.$element.width(), oldScroll: this.oldScroll.x, forward: "right", backward: "left", offsetProp: "left" }, vertical: { contextOffset: r ? 0 : e.top, contextScroll: r ? 0 : this.oldScroll.y, contextDimension: r ? n[m]("viewportHeight") : this.$element.height(), oldScroll: this.oldScroll.y, forward: "down", backward: "up", offsetProp: "top" } }; return n.each(t, function (t, e) { return n.each(i.waypoints[t], function (t, r) { var i, o, l, s, f; i = r.options.offset; l = r.offset; o = n.isWindow(r.element) ? 0 : r.$element.offset()[e.offsetProp]; if (n.isFunction(i)) { i = i.apply(r.element) } else if (typeof i === "string") { i = parseFloat(i); if (r.options.offset.indexOf("%") > -1) { i = Math.ceil(e.contextDimension * i / 100) } } r.offset = o - e.contextOffset + e.contextScroll - i; if (r.options.onlyOnScroll && l != null || !r.enabled) { return } if (l !== null && l < (s = e.oldScroll) && s <= r.offset) { return r.trigger([e.backward]) } else if (l !== null && l > (f = e.oldScroll) && f >= r.offset) { return r.trigger([e.forward]) } else if (l === null && e.oldScroll >= r.offset) { return r.trigger([e.forward]) } }) }) }; t.prototype.checkEmpty = function () { if (n.isEmptyObject(this.waypoints.horizontal) && n.isEmptyObject(this.waypoints.vertical)) { this.$element.unbind([p, y].join(" ")); return delete c[this.id] } }; return t }(); l = function () { function t(t, e, r) { var i, o; if (r.offset === "bottom-in-view") { r.offset = function () { var t; t = n[m]("viewportHeight"); if (!n.isWindow(e.element)) { t = e.$element.height() } return t - n(this).outerHeight() } } this.$element = t; this.element = t[0]; this.axis = r.horizontal ? "horizontal" : "vertical"; this.callback = r.handler; this.context = e; this.enabled = r.enabled; this.id = "waypoints" + v++; this.offset = null; this.options = r; e.waypoints[this.axis][this.id] = this; s[this.axis][this.id] = this; i = (o = this.element[w]) != null ? o : []; i.push(this.id); this.element[w] = i } t.prototype.trigger = function (t) { if (!this.enabled) { return } if (this.callback != null) { this.callback.apply(this.element, t) } if (this.options.triggerOnce) { return this.destroy() } }; t.prototype.disable = function () { return this.enabled = false }; t.prototype.enable = function () { this.context.refresh(); return this.enabled = true }; t.prototype.destroy = function () { delete s[this.axis][this.id]; delete this.context.waypoints[this.axis][this.id]; return this.context.checkEmpty() }; t.getWaypointsByElement = function (t) { var e, r; r = t[w]; if (!r) { return [] } e = n.extend({}, s.horizontal, s.vertical); return n.map(r, function (t) { return e[t] }) }; return t }(); d = { init: function (t, e) { var r; e = n.extend({}, n.fn[g].defaults, e); if ((r = e.handler) == null) { e.handler = t } this.each(function () { var t, r, i, s; t = n(this); i = (s = e.context) != null ? s : n.fn[g].defaults.context; if (!n.isWindow(i)) { i = t.closest(i) } i = n(i); r = c[i[0][u]]; if (!r) { r = new o(i) } return new l(t, r, e) }); n[m]("refresh"); return this }, disable: function () { return d._invoke.call(this, "disable") }, enable: function () { return d._invoke.call(this, "enable") }, destroy: function () { return d._invoke.call(this, "destroy") }, prev: function (t, e) { return d._traverse.call(this, t, e, function (t, e, n) { if (e > 0) { return t.push(n[e - 1]) } }) }, next: function (t, e) { return d._traverse.call(this, t, e, function (t, e, n) { if (e < n.length - 1) { return t.push(n[e + 1]) } }) }, _traverse: function (t, e, i) { var o, l; if (t == null) { t = "vertical" } if (e == null) { e = r } l = h.aggregate(e); o = []; this.each(function () { var e; e = n.inArray(this, l[t]); return i(o, e, l[t]) }); return this.pushStack(o) }, _invoke: function (t) { this.each(function () { var e; e = l.getWaypointsByElement(this); return n.each(e, function (e, n) { n[t](); return true }) }); return this } }; n.fn[g] = function () { var t, r; r = arguments[0], t = 2 <= arguments.length ? e.call(arguments, 1) : []; if (d[r]) { return d[r].apply(this, t) } else if (n.isFunction(r)) { return d.init.apply(this, arguments) } else if (n.isPlainObject(r)) { return d.init.apply(this, [null, r]) } else if (!r) { return n.error("jQuery Waypoints needs a callback function or handler option.") } else { return n.error("The " + r + " method does not exist in jQuery Waypoints.") } }; n.fn[g].defaults = { context: r, continuous: true, enabled: true, horizontal: false, offset: 0, triggerOnce: false }; h = { refresh: function () { return n.each(c, function (t, e) { return e.refresh() }) }, viewportHeight: function () { var t; return (t = r.innerHeight) != null ? t : i.height() }, aggregate: function (t) { var e, r, i; e = s; if (t) { e = (i = c[n(t)[0][u]]) != null ? i.waypoints : void 0 } if (!e) { return [] } r = { horizontal: [], vertical: [] }; n.each(r, function (t, i) { n.each(e[t], function (t, e) { return i.push(e) }); i.sort(function (t, e) { return t.offset - e.offset }); r[t] = n.map(i, function (t) { return t.element }); return r[t] = n.unique(r[t]) }); return r }, above: function (t) { if (t == null) { t = r } return h._filter(t, "vertical", function (t, e) { return e.offset <= t.oldScroll.y }) }, below: function (t) { if (t == null) { t = r } return h._filter(t, "vertical", function (t, e) { return e.offset > t.oldScroll.y }) }, left: function (t) { if (t == null) { t = r } return h._filter(t, "horizontal", function (t, e) { return e.offset <= t.oldScroll.x }) }, right: function (t) { if (t == null) { t = r } return h._filter(t, "horizontal", function (t, e) { return e.offset > t.oldScroll.x }) }, enable: function () { return h._invoke("enable") }, disable: function () { return h._invoke("disable") }, destroy: function () { return h._invoke("destroy") }, extendFn: function (t, e) { return d[t] = e }, _invoke: function (t) { var e; e = n.extend({}, s.vertical, s.horizontal); return n.each(e, function (e, n) { n[t](); return true }) }, _filter: function (t, e, r) { var i, o; i = c[n(t)[0][u]]; if (!i) { return [] } o = []; n.each(i.waypoints[e], function (t, e) { if (r(i, e)) { return o.push(e) } }); o.sort(function (t, e) { return t.offset - e.offset }); return n.map(o, function (t) { return t.element }) } }; n[m] = function () { var t, n; n = arguments[0], t = 2 <= arguments.length ? e.call(arguments, 1) : []; if (h[n]) { return h[n].apply(null, t) } else { return h.aggregate.call(null, n) } }; n[m].settings = { resizeThrottle: 100, scrollThrottle: 30 }; return i.on("load.waypoints", function () { return n[m]("refresh") }) }) }).call(this);
+        /* Responsive Tools
+         * A collection of useful fixes and helpers for responsive projects
+         **/
+        (function ($, window) {
+
+            window.getActiveMQ = function () {
+                $('<div id="getActiveMQ-watcher"></div>')
+                    .appendTo('body')
+                    .hide();
+
+                var computed = window.getComputedStyle,
+                    watcher = document.getElementById('getActiveMQ-watcher');
+                if ('currentStyle' in watcher) {
+                    window.getActiveMQ = function () {
+                        return watcher.currentStyle['fontFamily'].replace(/['"]/g, '');
+                    };
+                }
+                else if (computed) {
+                    window.getActiveMQ = function () {
+                        return computed(watcher, null).getPropertyValue('font-family').replace(/['"]/g, '');
+                    };
+                }
+                else {
+                    window.getActiveMQ = function () {
+                        return 'unknown';
+                    };
+                }
+                return window.getActiveMQ();
+            };
+
+            /*! resize watcher */
+            window.watchResize = function (callback) {
+                var resizing;
+                function done() {
+                    clearTimeout(resizing);
+                    resizing = null;
+                    callback();
+                }
+                $(window).resize(function () {
+                    if (resizing) {
+                        clearTimeout(resizing);
+                        resizing = null;
+                    }
+                    resizing = setTimeout(done, 50);
+                });
+                // init
+                callback();
+            };
+            window.watchResize(function () {
+                var size = window.getActiveMQ().replace("break-", "");
+                window.WesternUnion = window.getActiveMQ();
+
+
+            });
+
+            /*! A fix for theWebKit Resize Bug https://bugs.webkit.org/show_bug.cgi?id=53166. */
+            $(window).on('load', function () {
+                window.watchResize(function () {
+                    var $body = $('body');
+                    $body.css('overflow', 'hidden').height();
+                    $body.css('overflow', 'auto');
+                });
+            });
+
+        }(jQuery, window));
+
+        // Resize function to trigger different scripts/classes
+        function westernUnionResize($, window) {
+            window.watchResize = function (callback) {
+                var resizing;
+                function done() {
+                    clearTimeout(resizing);
+                    resizing = null;
+                    callback();
+                }
+                $(window).resize(function () {
+                    if (resizing) {
+                        clearTimeout(resizing);
+                        resizing = null;
+                    }
+                    resizing = setTimeout(done, 50);
+                });
+                // init
+                callback();
+            };
+            window.watchResize(function () {
+                size = window.WesternUnion.replace("break-", "");
+
+                if (size < 3) {
+                    $('nav').addClass('mobile-menu');
+                }
+                else {
+                    $('nav').removeClass('mobile-menu');
+                }
+
+                // This would be a good place to put the Waypoints script
+                if (size > 3) {
+                    $('#places-map').waypoint(function () {
+                        $('.map-location-marker').addClass('animated bounceInDown');
+                    }, { offset: '75%' });
+                }
+            });
+        }
+        westernUnionResize(jQuery, window);
+
+        // Map modal
+        (function ($, window) {
+  var $body = $('body');
+  
+  $(document).ready(function () {
+    mapInfoInit();
+  });
+
+  function mapInfoInit() {
+    $('.map-location-marker')
+      .hover(
+        function (e) {
+          e.preventDefault();
+          $('#map-info, #overlay').remove();
+          buildmapInfo(
+            $(this).data('mapLink'),
+            $(this).data('mapTitle'),
+            $(this).data('mapImage'),
+            $(this).data('jobListings')
+          );
+        },
+        function () {
+          $('#map-info').fadeOut('slow', function () {
+            $(this).remove();
+          });
+        }
+      );
+  }
+
+  function buildmapInfo(location, title, src, link) {
+    $('<div id="map-info">')
+      .addClass(location)
+      .fadeIn('slow')
+      .appendTo('#places-map .map')
+      .html(
+        '<h4>' + title + '</h4>' +
+        '<a href="' + link + '">Read More</a>' +
+        '<img src="/sujal_assets/images/' + src + '" alt="" />' 
+      );
+
+    // $('#map-info .close-btn').click(function () {
+    //   $('#map-info').fadeOut('slow', function () {
+    //     $(this).remove();
+    //   });
+    // });
+  }
+}(jQuery, window));
+    </script>
+          <script type="text/javascript">
+        $('.about-mobile-slider').owlCarousel({
+            loop: true,
+            nav: true,
+            dots: false,
+            autoplay: true,
+            autoHeight: true,
+            animateOut: 'fadeOut',
+            navText: ["<i class='far fa-chevron-left'></i>", "<i class='far fa-chevron-right'></i>"],
+            autoplayHoverPause: true,
+            autoplayTimeout: 6000,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                1200: {
+                    items: 1
+                }
+            }
+        });
+        </script>
+        
+<script>
+  $(function() {
+    $.ajaxSetup({
+        headers: { 'X-CSRF-TOKEN': $('input[name="_token"]').val() }
+    });
+
+
+    var form = $('.subcribe-form');
+
+    form.submit(function(e) {
+        e.preventDefault();
+        
+         $('.subcribe-danger').addClass('d-none');
+        $('.subcribe-success').addClass('d-none');
+        var formData = $(form).serialize();
+        $.ajax({
+            url: form.attr('action'),
+            method:"POST",
+            data: formData,
+             })
+            .done(function() {
+                  
+                $('.subcribe-success').removeClass('d-none');
+                 form.find("input[type=text], textarea, input[type=email]").val("");
+            })
+
+            .fail(function() {
+                 $('.subcribe-danger').removeClass('d-none');
+                console.log('error');
+            });
+
+        return false;
+    });
+})
+</script>
+ {{ yield:scripts }}
+    <!-- <script src="{{ mix src='/js/site.js' }}"></script> -->
+
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NN49K4P"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+</body>
+
+</html>

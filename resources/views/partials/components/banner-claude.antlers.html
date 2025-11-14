@@ -1,0 +1,51 @@
+<section class="home-main-slider ">
+    {{ home_banner_images }}
+    {{ if first }}
+    <div class="item">
+        <div class="video-responsive">
+            <video src="{{url}}" width="100%" height="1080" loop autoplay playsinline muted preload="auto"></video>
+        </div>
+    </div>
+    {{else}}
+    <div class="item">
+        <img src="{{url}}" alt="{{alt}}">
+    </div>
+    {{ /if }}
+    {{ /home_banner_images }}
+</section>
+
+<style>
+    /* Fixed height to prevent layout shift */
+    .home-main-slider {
+        height: 80vh !important;
+        overflow: hidden;
+    }
+
+    .home-main-slider .item {
+        height: 80vh;
+    }
+
+    .video-responsive {
+        position: relative;
+        background: #000;
+        height: 80vh;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .video-responsive video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Mobile - Fixed height */
+    @media (max-width: 768px) {
+
+        .home-main-slider,
+        .home-main-slider .item,
+        .video-responsive {
+            height: 250px;
+        }
+    }
+</style>

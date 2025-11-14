@@ -1,0 +1,144 @@
+<!-- ✅ Home Banner Slider -->
+<section id="banner-slider" class="banner-slider">
+  {{ home_banner_images }}
+  {{ if first }}
+  <div class="banner-slide active">
+    <div class="banner-media">
+      <img class="banner-fallback" src="/sujal_assets/images/sujal-video-thumbnail.png" alt="Video fallback">
+      <video src="{{ url }}" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+  </div>
+  {{ else }}
+  <div class="banner-slide">
+    <img src="{{ url }}" alt="{{ alt }}">
+  </div>
+  {{ /if }}
+  {{ /home_banner_images }}
+
+  <!-- Navigation buttons -->
+  <div class="banner-nav-wrapper">
+    <button id="prevBanner" class="banner-nav prev">‹</button>
+    <button id="nextBanner" class="banner-nav next">›</button>
+  </div>
+</section>
+
+<style>
+  .banner-slider {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .banner-slider {
+      min-height: 200px;
+    }
+  }
+
+  .banner-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+  }
+
+  .banner-slide.active {
+    opacity: 1;
+    z-index: 2;
+  }
+
+  .banner-slide video,
+  .banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .banner-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .banner-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease;
+    z-index: 1;
+  }
+
+  .banner-slide.loaded .banner-fallback {
+    opacity: 0;
+  }
+
+  /* Navigation styling */
+  .banner-nav-wrapper {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    display: flex;
+    gap: 5px;
+    z-index: 10;
+  }
+
+  .banner-nav {
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    opacity: 0.6;
+  }
+
+  .banner-nav:hover {
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 1;
+    transform: scale(1.1);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.banner-slide');
+    let current = 0;
+    const total = slides.length;
+    const intervalTime = 6000;
+    let autoSlide;
+
+    // First slide video fallback
+    const firstSlide = slides[0];
+    const video = firstSlide.querySelector('video');
+    if (video) {
+      video.addEventListener('loadeddata', () => firstSlide.classList.add('loaded'));
+      video.addEventListener('error', () => firstSlide.classList.remove('loaded'));
+    }
+
+    function showSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      current = index;
+    }
+
+    function nextSlide() { showSlide((current + 1) % total); }
+    function prevSlide() { showSlide((current - 1 + total) % total); }
+
+    function startAuto() { autoSlide = setInterval(nextSlide, intervalTime); }
+    function stopAuto() { clearInterval(autoSlide); }
+
+    document.getElementById('nextBanner').addEventListener('click', () => {
+      stopAuto(); nextSlide(); startAuto();
+    });
+
+    document.getElementById('prevBanner').addEventListener('click', () => {
+      stopAuto(); prevSlide(); startAuto();
+    });
+
+    startAuto();
+  });
+</script>

@@ -1,0 +1,186 @@
+<!-- ✅ Home Banner Slider (Owl Carousel) -->
+<section class="home-main-slider owl-carousel owl-theme">
+    {{ home_banner_images }}
+    {{ if first }}
+    <div class="item video-item">
+        <div class="video-responsive">
+            <!-- Blank placeholder shown until video loads -->
+            <div class="video-placeholder"></div>
+            <video src="{{ url }}" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+    </div>
+    {{ else }}
+    <div class="item">
+        <img src="{{ url }}" alt="{{ alt }}">
+    </div>
+    {{ /if }}
+    {{ /home_banner_images }}
+
+    <!-- Navigation buttons -->
+    <div class="banner-controls">
+        <button class="banner-prev">‹</button>
+        <button class="banner-next">›</button>
+    </div>
+</section>
+
+<style>
+    /* Base Slider Wrapper */
+    .home-main-slider {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .home-main-slider .item {
+        position: relative;
+    }
+
+    .home-main-slider video,
+    .home-main-slider img {
+        width: 100%;
+        height: 100vh;
+        object-fit: cover;
+        display: block;
+    }
+
+    .video-responsive {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* ✅ Blank placeholder for video before load */
+    .video-placeholder {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        /* white background */
+        z-index: 2;
+        transition: opacity 0.4s ease;
+    }
+
+    .video-loaded .video-placeholder {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Navigation controls */
+    .banner-controls {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 30;
+    }
+
+    .banner-controls button {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        line-height: 1;
+    }
+
+    .banner-controls button:hover {
+        opacity: 1;
+        transform: scale(1.2);
+        color: #e60000;
+        /* optional Sujal red */
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+
+        .home-main-slider video,
+        .home-main-slider img,
+        .video-responsive {
+            height: 250px;
+        }
+
+        .banner-controls {
+            bottom: 10px;
+            right: 10px;
+            gap: 5px;
+        }
+
+        .banner-controls button {
+            font-size: 1.5rem;
+        }
+    }
+
+    .home-main-slider,
+    .home-main-slider .owl-stage-outer {
+        min-height: 100vh !important;
+        background: #fff;
+        overflow: hidden;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const $slider = $(".home-main-slider");
+
+        // ✅ Initialize Owl Carousel
+        $slider.owlCarousel({
+            items: 1,
+            loop: true,
+            autoplay: true,
+            autoplayTimeout: 6000,
+            autoplayHoverPause: true,
+            nav: false,
+            dots: false,
+            video: true,
+            animateOut: "fadeOut",
+            smartSpeed: 800,
+            autoHeight: false, // 👈 prevent height collapsing
+        });
+
+        // ✅ Ensure all items have fixed visible height
+        function stabilizeHeight() {
+            $(".home-main-slider .owl-item").css("min-height", "100vh");
+            $(".home-main-slider .item").css("min-height", "100vh");
+        }
+        stabilizeHeight();
+
+        // ✅ Prevent cloned video placeholders from reappearing
+        const fadeOutPlaceholder = (video) => {
+            const wrapper = video.closest(".video-responsive");
+            if (wrapper) wrapper.classList.add("video-loaded");
+        };
+
+        const processVideos = () => {
+            document.querySelectorAll(".video-item video").forEach(video => {
+                video.addEventListener("loadeddata", () => fadeOutPlaceholder(video));
+                setTimeout(() => fadeOutPlaceholder(video), 2000);
+            });
+        };
+
+        processVideos();
+
+        // ✅ Fix cloned video placeholders after each move
+        const fixClones = () => {
+            document.querySelectorAll(".owl-item.cloned video").forEach(video => {
+                fadeOutPlaceholder(video);
+            });
+            stabilizeHeight();
+        };
+
+        // Run at key carousel lifecycle points
+        $slider.on("initialized.owl.carousel", fixClones);
+        $slider.on("translated.owl.carousel", fixClones);
+        $slider.on("resized.owl.carousel", fixClones);
+
+        // ✅ Custom nav
+        const prev = document.querySelector(".banner-prev");
+        const next = document.querySelector(".banner-next");
+        if (prev && next) {
+            prev.addEventListener("click", () => $slider.trigger("prev.owl.carousel"));
+            next.addEventListener("click", () => $slider.trigger("next.owl.carousel"));
+        }
+    });
+</script>

@@ -1,0 +1,833 @@
+<style>
+  .slider-new {
+    display: none;
+    text-align: center;
+  }
+
+  .slider-new.active {
+    display: block;
+  }
+
+  .preloader {
+    opacity: 1;
+    display: none;
+  }
+
+
+  /**
+Custom css for map full width **/
+  .exhibition-box .content-box h4 {
+    font-family: 'Cinzel', sans-serif;
+  }
+
+  /* .newsletter-box input[type="submit"]{
+    margin-top:5px;
+} */
+  .about-section {
+    position: relative;
+  }
+
+  .about-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../assets/8sujal-white.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+  }
+
+  .news-content-section .section-title h1,
+  .news-content-section .section-title h2 {
+    font-size: 32px;
+    /* font-family: "Young Serif", serif; */
+    color: #ca0008;
+    /* letter-spacing: 1.3px; */
+  }
+
+  .exhibition-box.is-inview .img {
+    min-height: 180px;
+  }
+
+  .about-section .section-title h1,
+  .about-section .section-title h2 {
+    color: #ca0008;
+  }
+
+  .map-content-section .section-title h1,
+  .map-content-section .section-title h2 {
+    color: #ca0008;
+  }
+
+  @media only screen and (max-width: 767px),
+  only screen and (max-device-width: 767px) {
+    .news-content-section .section-title {
+      margin-bottom: 0px;
+    }
+
+
+    .news-content-section .exhibition-box {
+      margin-top: 30px;
+    }
+
+    .news-content-section .section-title h1,
+    .news-content-section .section-title h2 {
+      font-size: 22px;
+    }
+
+    .home-main-slider-container {
+      min-height: 200px !important;
+    }
+  }
+
+  .brand-highlights-section .section-title h2 {
+    color: #ca0008;
+  }
+
+  .bg-grey-news-wrap .col-12.text-center .custom-button {
+    margin-top: 30px;
+  }
+
+  .bg-white-blogs-wrap .col-12.text-center .custom-button {
+    margin-top: 30px;
+  }
+
+  #brandThumbnail .item img {
+    transform: scale(1.0);
+  }
+
+  #brandThumbnail .owl-item.active.center .item img {
+    transition: transform .5s;
+    transform: scale(1.4);
+  }
+
+  @keyframes scaleAnimation {
+    0% {
+      transform: scale(0.9);
+    }
+
+    50% {
+      transform: scale(1.1);
+    }
+
+    100% {
+      transform: scale(0.9);
+    }
+  }
+
+  .brandMainSlider .slider-new img {
+    transform: scale(0.9);
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .brandMainSlider .slider-new:hover img {
+    animation: scaleAnimation 2s infinite ease-in-out;
+  }
+
+  .bg-grey-news-wrap {
+    padding: 60px 40px;
+    background-color: #f5f5f5;
+  }
+
+  .bg-white-blogs-wrap {
+    padding: 60px 40px;
+    background-color: #fff;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="0"] h4 {
+    color: #1287ca;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="1"] h4 {
+    color: #1287ca;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="2"] h4 {
+    color: #19338b;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="3"] h4 {
+    color: #570860;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="4"] h4 {
+    color: #1c9546;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="5"] h4 {
+    color: #ee1040;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="6"] h4 {
+    color: #ed1c25;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="7"] h4 {
+    color: #d71921;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="8"] h4 {
+    color: #0c4c95;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="9"] h4 {
+    color: #2b2d7c;
+  }
+
+  .brand-highlights-section .slider-new.active[data-position="10"] h4 {
+    color: #ed1a23;
+  }
+
+  section.content-section.brand-highlights-section {
+    background: linear-gradient(180deg, rgba(237, 193, 163, 0) 2%, #e35397 98%);
+  }
+
+  .content-section.map-content-section {
+    padding: 60px 0 0 0;
+  }
+
+  .map-section-wrapper #places-map {
+    padding: unset;
+    position: relative;
+  }
+
+  .map-section-wrapper #places-map .map {
+    position: relative;
+    max-width: 100%;
+    margin-left: unset;
+    margin-right: unset;
+    margin-top: 30px;
+  }
+
+  .home-main-slider-container {
+    min-height: 610;
+    min-width: 1400px;
+    background-image: url('/sujal_assets/images/sujal-video-fallback.png') !important;
+  }
+</style>
+
+{{section:page_loader}}
+
+
+
+{{/section:page_loader}}
+<div class="home-main-slider-container">
+  <section class="home-main-slider owl-carousel owl-theme">
+    {{ home_banner_images }}
+    {{ if first }}
+    <div class="item">
+      <div class="video-responsive">
+        <video src="{{url}}" width="100%" height="1080" loop autoplay playsinline muted></video>
+      </div>
+    </div>
+    {{else}}
+
+    <div class="item">
+      <img src="{{url}}" alt="{{alt}}">
+    </div>
+    {{ /if }}
+
+    {{ /home_banner_images }}
+
+    <!-- <div class="item">
+        <div class="video-responsive">
+            <video src="/sujal_assets/videos/chocofun-1920-1080.mp4" width="100%" height="1080" loop autoplay
+                playsinline muted></video>
+        </div>
+    </div>
+    <div class="item">
+        <img src="/sujal_assets/images/Chocofun-Big-yellow.jpg" alt="">
+    </div>
+    <div class="item">
+        <img src="/sujal_assets/images/Chocofun-Rolls-slider.jpg" alt="">
+    </div> -->
+  </section>
+</div>
+<!-- end slider -->
+
+<section class="about-section content-section"
+  style="background: url(../assets/8-transparent.png) no-repeat top; background-size: 100% !important;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="section-title text-center mb-0">
+          <!-- <figure><img src="images/title-shape.png" alt="Image"></figure> -->
+          <h2>{{ about_title }}</h2>
+        </div>
+        <div class="description-content text-center">
+          {{ about_description }}
+
+
+          <a href="{{about_link}}" class="custom-link">Read More</a>
+          <!-- <a href="#" class="custom-button">Discover More</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="clearfix spacing-100"></div>
+  <div class="horizontal-scroll about-desktop-view">
+    <div class="scroll-inner" data-scroll data-scroll-direction="horizontal" data-scroll-speed="5">
+      <div class="scroll-wrapper">
+        <div class="container-fluid">
+          <div class="row">
+            {{ about_images }}
+            <div class="col-md-4">
+              <figure class="image-box" data-scroll data-scroll-speed="0"> <img src="{{ url }}" alt="{{ alt }}">
+              </figure>
+            </div>
+            {{ /about_images }}
+          </div>
+        </div>
+      </div>
+      <div class="scroll-wrapper">
+        <div class="container-fluid">
+          <div class="row">
+            {{ about_images }}
+            <div class="col-md-4">
+              <figure class="image-box" data-scroll data-scroll-speed="0"> <img src="{{ url }}" alt="{{ alt }}">
+              </figure>
+            </div>
+            {{ /about_images }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="about-mobile-slider-box">
+    <div class="container">
+      <div class="about-mobile-slider owl-carousel owl-theme">
+        {{ about_images }}
+        <div class="item">
+          <img src="{{ url }}" alt="{{ alt }}">
+        </div>
+        {{ /about_images }}
+      </div>
+    </div>
+  </div>
+</section>
+<!-- end content-section -->
+
+<section class="content-section brand-highlights-section">
+  <div class="container">
+    <div class="row align-items-flex-start">
+
+      <div class="col-lg-5">
+        <div class="section-title  mb-2 text-left">
+          <!-- <h6>Message From</h6> -->
+          <h2 class="mb-4">Tastes Like <br> Happiness</h2>
+        </div>
+        <div id="brandInfoSlider" class="brandInfoSlider">
+          {{ replicator_field }}
+          <div class="slider-new {{ if first }} active {{/if}}" data-position="{{ index  }}">
+            <div class="mb-2 text-left">
+              <h4>{{product_title}}</h4>
+              <p class="brand-desc">{{product_description}}</p>
+              <a class="custom-link" href="{{read_more}}">Read More
+              </a>
+            </div>
+          </div>
+          {{ /replicator_field }}
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="side-icon-list justify-content-center right-side">
+          <div id="brandMainSlider" class="brandMainSlider ">
+            {{ replicator_field }}
+            <div class="slider-new {{ if first }} active {{/if}}" data-position="{{ index  }}">
+              {{ product_image }}
+              <img src="{{url}}" alt="{{alt}}">
+              {{/product_image}}
+            </div>
+            {{ /replicator_field }}
+          </div>
+
+          <div id="brandThumbnail" class="owl-carousel owl-theme">
+            {{ replicator_field }}
+            <div class="item" data-position="{{ index  }}">
+              {{ thumbnail_image }}
+              <img src="{{url}}" alt="{{alt}}">
+              {{/thumbnail_image}}
+            </div>
+
+            {{ /replicator_field }}
+
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+<!-- end content-section -->
+
+
+<!-- <section class="content-section">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <div class="section-title text-center">
+                <h6>Let's Explore Together</h6>
+                <h2>Our Brand
+                  Story</h2>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="image-box-carousel">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <figure><img src="images/brands/Kaacho_Mango.png" alt=""></figure>
+                    <div class="content-box">
+                      <p class="timeline-years">1975</p>
+                      <h5>Beginning</h5>
+                      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nihil commodi.</p>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <figure><img src="images/brands/CandyMan.png" alt=""></figure>
+                    <div class="content-box">
+                      <p class="timeline-years">1976</p>
+                      <h5>Discover</h5>
+                      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nihil commodi.</p>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <figure><img src="images/brands/Bubbly_mint.png" alt=""></figure>
+                    <div class="content-box">
+                      <p class="timeline-years">2005</p>
+                      <h5>Expanding</h5>
+                      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nihil commodi.</p>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <figure><img src="images/brands/bubbly_strawberry.png" alt=""></figure>
+                    <div class="content-box">
+                      <p class="timeline-years">2010</p>
+                      <h5>Evolution</h5>
+                      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nihil commodi.</p>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <figure><img src="images/brands/Chocofufn-Bigfun.png" alt=""></figure>
+                    <div class="content-box">
+                      <p class="timeline-years">2022</p>
+                      <h5>New Brand Launch</h5>
+                      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nihil commodi.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+<!-- <section class="content-section brand-story-section">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <div class="section-title text-center">
+                <h6 class="text-white">Let's Explore Together</h6>
+                <h2 class="text-white">Our Brand
+                  Story</h2>
+              </div>
+            </div>
+          </div>
+          <dv class="brand-story-timeline">
+            <div class="timeline">
+              <div class="timeline-nav">
+                <div class="timeline-nav__item">1985</div>
+                <div class="timeline-nav__item">1988</div>
+                <div class="timeline-nav__item">1998</div>
+                <div class="timeline-nav__item">2006</div>
+                <div class="timeline-nav__item">2008</div>
+                <div class="timeline-nav__item">2010</div>
+                <div class="timeline-nav__item">2012</div>
+                <div class="timeline-nav__item">2013</div>
+                <div class="timeline-nav__item">2015</div>
+                <div class="timeline-nav__item">2016</div>
+              </div>
+              <div class="timeline-wrapper">
+                <div class="timeline-slider">
+                  <div class="timeline-slide" style="background-image: url(images/Chocofun_with_kids-ybg.jpg)"
+                    data-year=" 1985">
+                    <span class="timeline-year">1985</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our first Brand</h4>
+                      <p class="timeline-text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Minus obcaecati
+                        pariatur dignissimos nobis! Praesentium quide adipisci magni</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/Chocofun-Rolls-slider.jpg)"
+                    data-year="1988"> <span class="timeline-year">1988</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our first Brand</h4>
+                      <p class="timeline-text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Minus obcaecati
+                        pariatur dignissimos nobis! Praesentium quidem dolore eveniet adipisci magni, quos assumenda
+                        saepe voluptate repellat deserunt, blanditiis ex nostrum porro minima?</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-3.jpeg)" data-year="1998">
+                    <span class="timeline-year">1998</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-4.jpeg)" data-year="2006">
+                    <span class="timeline-year">2006</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-4.jpeg)" data-year="2008">
+                    <span class="timeline-year">2008</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-4.jpeg)" data-year="2010">
+                    <span class="timeline-year">2010</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-4.jpeg)" data-year="2012">
+                    <span class="timeline-year">2012</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-4.jpeg)" data-year="2013">
+                    <span class="timeline-year">2013</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-4.jpeg)" data-year="2015">
+                    <span class="timeline-year">2015</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                  <div class="timeline-slide" style="background-image: url(images/slider-4.jpeg)" data-year="2016">
+                    <span class="timeline-year">2016</span>
+                    <div class="timeline-slide__content">
+                      <h4 class="timeline-title">Our nice super title</h4>
+                      <p class="timeline-text">Lorem ipsum dolor site amet, consectetur adipscing elit, sed do eisumod
+                        tempor incididut ut labore et dolore magna aliqua. Ut enim ad mimim venjam, quis nostrud
+                        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </dv>
+        </div>
+      </section> -->
+<!-- end content-section -->
+
+<!-- <section class="content-section">
+        <div class="container">
+          <div class="row g-0 align-items-center">
+            <div class="col-lg-6">
+              <div class="art-slider">
+                <div class="titles">
+                  <h6>Let's See</h6>
+                  <h2>Our Brand <br>
+                    Story</h2>
+                </div>
+                <div class="swiper-container art-slider-content">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide"> <span>01</span>
+                      <h3>Venus <br>
+                        de Milo</h3>
+                    </div>
+                    <div class="swiper-slide"><span>02</span>
+                      <h3>Les Demoiselles <br>
+                        d'Avignon</h3>
+                    </div>
+                    <div class="swiper-slide"><span>03</span>
+                      <h3>Mona <br>
+                        Lisa</h3>
+                    </div>
+                    <div class="swiper-slide"><span>04</span>
+                      <h3>L'Arlesienne: <br>
+                        Madame Ginoux</h3>
+                    </div>
+                    <div class="swiper-slide"><span>05</span>
+                      <h3>Cuckoo <br>
+                        Clocks</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="art-slider" data-scroll data-scroll-speed="1">
+                <div class="swiper-container art-slider-images">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide"> <img src="images/brands/Fresho.png" alt="Image"> </div>
+                    <div class="swiper-slide"> <img src="images/brands/Bubbly-Mint.png" alt="Image"> </div>
+                    <div class="swiper-slide"> <img src="images/brands/candy-02.png" alt="Image"> </div>
+                    <div class="swiper-slide"> <img src="images/brands/SujalGumBanana.png" alt="Image"> </div>
+                    <div class="swiper-slide"> <img src="images/brands/Smart Lollypop watermelon.png" alt="Image">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+<!-- end content-section -->
+
+<section class="content-section map-content-section">
+  <div class="row justify-content-center">
+    <div class="col-12 map-section-wrapper">
+      <div class="section-title text-center no-bottom-spacing">
+        <h2>{{coverage_title}}</h2>
+      </div>
+      <div class="description-content text-center mb-2">
+        {{coverage_description}}
+
+        <a href="{{coverage_link}}" class="custom-link">Read More</a>
+        <!-- <a href="#" class="custom-button">Discover More</a> -->
+      </div>
+      <!-- <figure class="content-image text-center"> <img src="images/map1.png" alt="Image"> </figure> -->
+
+      <section id="places-map">
+        <div class="map animate-fade-in">
+          <img src="{{coverage_image}}" alt="Map of Western Union Locations" width="100%" />
+          <div class="map-pins">
+            <a class="map-location-marker marker-usa tooltip" data-map-title="USA" data-map-link="usa"
+              data-map-image="usa.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10045/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-canada tooltip" data-map-title="Canada" data-map-link="canada"
+              data-map-image="canada.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10045/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-mexico tooltip" data-map-title="Mexico" data-map-link="mexico"
+              data-map-image="mexico.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10041/jobsearch.ftl?&src=CWS-10230"></a>
+            <!-- To do -->
+            <a class="map-location-marker marker-republic-of-benin tooltip" data-map-title="Republic of Benin"
+              data-map-link="republic-of-benin" data-map-image="republic-of-benin.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10042/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-hong-kong tooltip" data-map-title="Hong Kong" data-map-link="hong-kong"
+              data-map-image="hong-kong.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10044/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-china tooltip" data-map-title="China" data-map-link="china"
+              data-map-image="china.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10044/jobsearch.ftl?&src=CWS-10230"></a>
+            <!-- To do -->
+            <a class="map-location-marker marker-middle-east tooltip" data-map-title="Middle East"
+              data-map-link="middle-east" data-map-image="middle-east.jpeg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10044/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-india tooltip" data-map-title="India" data-map-link="india"
+              data-map-image="india.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-japan tooltip" data-map-title="Japan" data-map-link="japan"
+              data-map-image="japan.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-australia tooltip" data-map-title="Australia" data-map-link="australia"
+              data-map-image="australia.jpg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+            <a class="map-location-marker marker-new-zeland tooltip" data-map-title="New Zeland"
+              data-map-link="new-zeland" data-map-image="new-zeland.jpeg"
+              data-job-listings="https://westernunion.taleo.net/careersection/10043/jobsearch.ftl?&src=CWS-10230"></a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</section>
+<!-- end content-section -->
+
+<section class="news-content-section">
+
+  <div class="d-flex flex-column flex-lg-row col-lg-12">
+    <div class="news-blog-wrap bg-grey-news-wrap col-lg-6">
+      <div class="row justify-content-center">
+        <div class="col-lg-12">
+          <div class="section-title">
+            <h2>Blogs</h2>
+          </div>
+        </div>
+      </div>
+      {{ collection:blog paginate="2" as="blog" }}
+
+      <div class="row justify-content-center">
+
+        {{blog}}
+        <div class="col-lg-6 col-md-6">
+          <div class="exhibition-box" data-scroll data-scroll-speed="1">
+            <figure> <a href="{{url}}"><img src="{{blog_image}}" alt="{{blog_image:alt}}" class="img"></a>
+            </figure>
+            <div class="content-box">
+              <!-- <p class="date">{{ date format="jS, F, Y" }} ({{location}})</p> -->
+              <h4><a href="{{url}}">{{title}}</a></h4>
+            </div>
+          </div>
+        </div>
+        {{ /blog}}
+
+        <div class="col-12 text-center"> <a href="/blogs" class="custom-button">VIEW ALL</a> </div>
+      </div>
+      {{ /collection:blog }}
+    </div>
+    <div class="news-blog-wrap bg-white-blogs-wrap col-lg-6">
+      <div class="row justify-content-center">
+        <div class="col-lg-12">
+          <div class="section-title">
+            <h2>News and Event</h2>
+          </div>
+        </div>
+      </div>
+      {{ collection:news paginate="2" as="news" }}
+
+      <div class="row justify-content-center">
+
+        {{news}}
+        <div class="col-lg-6 col-md-6">
+          <div class="exhibition-box" data-scroll data-scroll-speed="1">
+            <figure> <a href="{{url}}"><img src="{{news_image}}" alt="{{news_image:alt}}" class="img"></a>
+            </figure>
+            <div class="content-box">
+              <!-- <p class="date">{{ date format="jS, F, Y" }} ({{location}})</p> -->
+              <h4><a href="{{url}}">{{title}}</a></h4>
+            </div>
+          </div>
+        </div>
+        {{ /news}}
+
+        <div class="col-12 text-center"> <a href="/news" class="custom-button">VIEW ALL</a> </div>
+      </div>
+      {{ /collection:news }}
+    </div>
+  </div>
+</section>
+
+<!-- end content-section -->
+
+
+{{section:scripts}}
+
+
+<script>
+  let owl = $('#brandThumbnail').owlCarousel({
+    loop: true,
+    nav: true,
+    center: true,
+    dots: false,
+    autoplay: true,
+    autoHeight: true,
+    animateOut: 'fadeOut',
+    navText: ["<i class='far fa-chevron-left'></i>", "<i class='far fa-chevron-right'></i>"],
+    autoplayHoverPause: true,
+    autoplayTimeout: 5000,
+    responsive: {
+      0: {
+        items: 3
+      },
+      1200: {
+        items: 3
+      }
+    }
+  });
+
+  owl.on('changed.owl.carousel', function (e) {
+    setTimeout(function () {
+      var position = $('#brandThumbnail').find('.owl-item.center').find('.item').data('position');
+      $('.slider-new').removeClass('active');
+      $('#brandMainSlider').find(`[data-position='${position}']`).addClass('active');
+      $('#brandInfoSlider').find(`[data-position='${position}']`).addClass('active');
+    }, 200)
+
+    if (e.item) {
+      var index = e.item.index - 1;
+      var count = e.item.count;
+      if (index > count) {
+        index -= count;
+      }
+      if (index <= 0) {
+        index += count;
+      }
+      $('#brandMainProduct').find(`[data-position='${index - 1}']`);
+      // console.log($('#brandMainProduct').find(`[data-position='${index-1}']`));
+    }
+
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sliderContainer = document.querySelector(".home-main-slider-container");
+    if (!sliderContainer) return;
+
+    // Apply responsive min-height
+    const minHeight = window.innerWidth < 768 ? "200px" : "600px";
+    sliderContainer.style.minHeight = minHeight;
+
+    // Apply temporary background image
+    sliderContainer.style.backgroundImage = "url('/sujal_assets/images/sujal-video-fallback.png')";
+    sliderContainer.style.backgroundSize = "cover";
+    sliderContainer.style.backgroundPosition = "center";
+
+    // Function to clear temporary styles
+    const clearFallback = () => {
+      sliderContainer.style.minHeight = "";
+      sliderContainer.style.backgroundImage = "";
+    };
+
+    // Watch for main video load success
+    const video = document.querySelector(".video-wrapper video");
+    if (video) {
+      video.addEventListener("loadeddata", () => clearFallback(), { once: true });
+      video.addEventListener("error", () => clearFallback(), { once: true });
+    }
+
+    // Timeout fallback — clear anyway after 0.5s
+    setTimeout(clearFallback, 500);
+  });
+</script>
+
+
+{{/section:scripts}}
+<!-- <section class="content-section">
+        <div class="video-bg">
+          <video src="videos/video.mp4" loop autoplay playsinline muted></video>
+        </div>
+        <div class="container">
+          <div class="cta-box" data-scroll data-scroll-speed="-1">
+            <h6>JOIN TODAY AND ENJOY UNLIMITED</h6>
+            <h2>exhibitions, Members <br>
+              only and more</h2>
+            <a href="#" class="custom-button">BECOME A MEMBER</a>
+          </div>
+        </div>
+      </section> -->
+<!-- end content-section -->

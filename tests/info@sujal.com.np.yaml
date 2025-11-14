@@ -1,0 +1,30 @@
+super: true
+name: Admin
+avatar: 1996.png
+id: 5a6fe8fe-e4a8-412c-9968-06caf27ccfa8
+password_hash: $2y$10$uzFmk8uPoculB568b8RvA.9YMaCgSYQJHlYzBo5oOvuvJCc.F82E6
+preferences:
+  collections:
+    pages:
+      after_save: continue_editing
+    brands:
+      after_save: continue_editing
+  forms:
+    export_inquiry:
+      columns:
+        - datestamp
+        - name
+        - present_distribution_infrastructure
+        - company_name
+        - company_address
+        - city
+        - country
+        - phone
+        - cell_number
+        - email
+        - website
+        - subject
+        - detail
+  assets:
+    assets:
+      mode: grid

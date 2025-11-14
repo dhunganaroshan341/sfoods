@@ -1,0 +1,20 @@
+title: 'Company Global Var'
+data:
+  company_name: 'Sujal Foods'
+  logo: sujal-foods-pvt-ltd-official-logo.png
+  certification_detail: 'An ISO 22000:2018 Certified Company'
+  loading_image: preloader.png
+  address: 'Sujal Foods Head Office, Laxmi House 1/07, Bagbazaar, <strong>Pokhara, Nepal</strong>'
+  number: |-
+    <a href="tel:+977-61-520226"> 061-520226</a>, <a href="tel:061-522925">061-522925</a>,<a href="tel:061-522926</a>, <a href="tel:+977-61-522926"> 061-522926</a>
+                                        <br>
+  email: info@sujal.com.np
+  head_office_iframe_map: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7029.873307624918!2d83.98460344671635!3d28.23960230937981!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399595e348f6cced%3A0xacc5918ee12125ca!2sSujal%20Foods%20Pvt.%20Ltd.%20Head%20Office!5e0!3m2!1sen!2snp!4v1718350583038!5m2!1sen!2snp'
+  head_get_direction: 'https://www.google.com/maps/dir//Sujal+Foods+Pvt.+Ltd.+Head+Office,+Laxmi+House+1%2F07,+Bagbazaar,+Pokhara+33700/@28.2383266,83.9448719,13z/data=!4m8!4m7!1m0!1m5!1m1!1s0x399595e348f6cced:0xacc5918ee12125ca!2m2!1d83.9860717!2d28.2383328?entry=ttu'
+  corporate_address: 'Bhagwati Bahal Marg, Naxal, <strong>Kathmandu, Nepal</strong>'
+  corporate_number: |-
+    <a href="tel:01-4533674"> 01-4533674</a>, <a href="tel:01-4513516">01-4513516</a>, <a
+                                href="tel:01-4533780">01-4533780</a>
+  corporate_email: infoktm@sujal.com.np
+  corporate_iframe_map: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.155123377191!2d85.32760837534671!3d27.712496376179647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1993d8140151%3A0xf74b250519b11359!2sSujal%20Foods%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1687756417973!5m2!1sen!2snp'
+  corporate_get_direction: 'https://www.google.com/maps/place/Sujal+Foods+Pvt.+Ltd./@27.7124964,85.3276084,17z/data=!3m1!4b1!4m6!3m5!1s0x39eb1993d8140151:0xf74b250519b11359!8m2!3d27.7124964!4d85.3301833!16s%2Fg%2F11kq869r9d?entry=ttu'

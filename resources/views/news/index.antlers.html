@@ -1,0 +1,117 @@
+<section class="page-header" data-background="#f0efe9">
+    <div class="inner">
+        <h1>News & Events</h1>
+    </div>
+    <!-- end inner -->
+</section>
+<section class="content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                {{ collection:news paginate="5" as="posts" }}
+                {{posts}}
+                <div class="blog-post">
+                    <figure data-scroll data-scroll-speed="0"><img src="{{news_image}}" alt="{{title}}">
+                    </figure>
+                    <div class="content-box"> <small>{{date}}</small>
+                        <h3>{{title}}</h3>
+                        <p>{{content| truncate:180:... }} </p>
+                        <a href="{{url}}" class="custom-link">Read More</a>
+                    </div>
+                    <!-- end content-box -->
+                </div>
+                {{/posts}}
+                {{paginate}}
+                <ul class="pagination">
+                    {{ if prev_page }}
+                    <li class="page-item"> <a class="page-link" href="{{prev_page}}" tabindex="-1">Prev</a>
+                    </li>
+                    {{ else }}
+                    <li class="page-item disabled"> <a class="page-link" href="{{prev_page}}" tabindex="-1">Prev</a>
+                    </li>
+                    {{ /if }}
+                    {{ links:segments }}
+
+                    {{ first }}
+                    {{ if page == current_page }}
+                    <li class="page-item active"><a class="page-link" href="#">{{ page }}</a></li>
+                    {{ else }}
+                    <li class="page-item"><a class="page-link" href="{{ url }}">{{ page }}</a></li>
+                    {{ /if }}
+                    {{ /first }}
+
+                    {{ if slider }}
+                    <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+                    {{ /if }}
+
+                    {{ slider }}
+                    {{ if page == current_page }}
+                    <li class="page-item active"><a class="page-link" href="#">{{ page }}</a></li>
+                    {{ else }}
+                    <li class="page-item"><a class="page-link" href="{{ url }}">{{ page }}</a></li>
+                    {{ /if }}
+                    {{ /slider }}
+
+                    {{ if slider || (!slider && last) }}
+                    <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+                    {{ /if }}
+
+                    {{ last }}
+                    {{ if page == current_page }}
+                    <li class="page-item active"><a class="page-link" href="#">{{ page }}</a></li>
+                    {{ else }}
+                    <li class="page-item"><a href="{{ url }}">{{ page }}</a></li>
+                    {{ /if }}
+                    {{ /last }}
+
+                    {{ /links:segments }}
+                    <!-- <li class="page-item"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item active"> <a class="page-link" href="#">2</a> </li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li> -->
+
+                    {{ if next_page }}
+                    <li class="page-item"> <a class="page-link" href="{{next_page}}">Next</a> </li>
+                    {{ else }}
+                    <li class="page-item disable"> <a class="page-link" href="{{next_page}}">Next</a> </li>
+                    {{ /if }}
+
+                </ul>
+                {{/paginate}}
+                {{ /collection:news }}
+
+
+                <!-- end blog-post -->
+                <!-- <ul class="pagination">
+                    <li class="page-item disabled"> <a class="page-link" href="#" tabindex="-1">Prev</a>
+                    </li>
+                    <li class="page-item"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item active"> <a class="page-link" href="#">2</a> </li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"> <a class="page-link" href="#">Next</a> </li>
+                </ul> -->
+                <!-- end pagination -->
+            </div>
+            <!-- end col-8 -->
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                   <div class="widget">
+                        <h6 class="widget-title">Recent News & Events</h6>
+                        <ul class="categories">
+                            {{ collection:news limit="3" as="posts" }}
+                            {{posts}}
+                            <li><a class="category-card" href="{{url}}"><img alt="{{title}}" src="{{news_image}}"><span
+                                        class="category-name">{{title}}</span> </a></li>
+                            {{/posts}}
+                            {{/collection:news}}
+                        </ul>
+                    </div>
+                   
+                </aside>
+                <!-- end sidebar -->
+            </div>
+            <!-- end col-4 -->
+        </div>
+        <!-- end row -->
+    </div>
+    <!-- end container -->
+</section>

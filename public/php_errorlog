@@ -1,0 +1,9 @@
+[01-Jul-2022 04:50:51 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.1.0". You are running 8.0.20. in /home/customer/www/sujalf.sg-host.com/public_html/vendor/composer/platform_check.php on line 24
+[07-Jul-2022 05:33:25 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function dd() in /home/customer/www/sujal.com.np/public_html/public/index.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/customer/www/sujal.com.np/public_html/public/index.php on line 5
+[20-Oct-2022 07:48:52 UTC] PHP Deprecated:  parse_url(): Passing null to parameter #1 ($url) of type string is deprecated in /home/customer/www/sujal.com.np/public_html/config/sanctum.php on line 19
+[14-Aug-2024 13:43:34 UTC] PHP Deprecated:  Using ${var} in strings is deprecated, use {$var} instead in /home/customer/www/sujal.com.np/public_html/vendor/nesbot/carbon/src/Carbon/Traits/Date.php on line 1253
+[30-Sep-2024 10:48:22 UTC] PHP Deprecated:  Using ${var} in strings is deprecated, use {$var} instead in /home/customer/www/biplovc3.sg-host.com/public_html/vendor/nesbot/carbon/src/Carbon/Traits/Date.php on line 1253
+[30-Sep-2024 10:53:08 UTC] PHP Deprecated:  Using ${var} in strings is deprecated, use {$var} instead in /home/customer/www/biplovc3.sg-host.com/public_html/vendor/cnj/seotamic/src/Tags/SeotamicTags.php on line 195

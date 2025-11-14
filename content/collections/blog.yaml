@@ -1,0 +1,13 @@
+title: Blogs
+template: blog/show
+layout: layout
+revisions: false
+route: '/blogs/{slug}'
+date: true
+sort_dir: desc
+date_behavior:
+  past: public
+  future: unlisted
+structure:
+  root: false
+  slugs: true

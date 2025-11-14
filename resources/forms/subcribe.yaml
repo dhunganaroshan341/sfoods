@@ -1,0 +1,6 @@
+title: Subcribe
+email:
+  -
+    to: feedback@sujal.com.np
+    subject: Subscription
+    html: emailTemplate/subscribe

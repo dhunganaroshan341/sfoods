@@ -1,0 +1,52 @@
+tree:
+  -
+    id: f56a01a5-cfeb-45a3-b12a-401f6abd0d3d
+    title: CSR
+    url: /csr
+  -
+    id: ec074a88-0d86-4a75-82fb-2eaa67dd6cb2
+    title: Media
+    children:
+      -
+        id: 3fce19f5-922b-4ed5-8a52-2e3f79890ca1
+        title: 'News & Events'
+        url: /news
+      -
+        id: cfed5331-e9e7-4ffb-8120-1e20faa3f5e8
+        title: Gallery
+        url: /gallery
+      -
+        id: 2bda7269-1809-4e4b-a978-faab68ee532c
+        title: Blogs
+        url: /blogs
+        children:
+          -
+            id: 431d2c8c-7142-4f7c-ba03-c6391b88f603
+            title: 'ChocoFun- Moments of Fun and Happiness'
+            url: 'https://www.sujal.com.np/blogs/chocofun-moments-of-fun-and-happiness'
+            data:
+              new_tab: true
+          -
+            id: 35811492-ab14-4ef3-8b34-818376b00133
+            title: 'A Trip Down Memory Lane: Sweet Nostalgic Taste of Nepali Candies'
+            url: a-trip-down-memory-lane-sweet-nostalgic-taste-of-nepali-candies
+  -
+    id: eae2a7bf-a1f3-4b77-bb1b-1a36a24163f6
+    title: Career
+    children:
+      -
+        id: 56bcb202-a4e1-4a30-9f86-a517bf2d52d1
+        title: Career
+        url: 'https://hrm.laxmigroup.com.np:8090/careers'
+        data:
+          new_tab: true
+      -
+        id: 3de4f71e-f383-438a-8178-4de170f6f089
+        title: 'Drop Your CV Here'
+        url: 'https://hrm.laxmigroup.com.np:8090/careers'
+        data:
+          new_tab: true
+  -
+    id: c22c693d-26f8-45ca-be0e-91a6ff0118eb
+    title: 'Reach Us'
+    url: /contact

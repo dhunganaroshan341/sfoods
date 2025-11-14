@@ -1,0 +1,42 @@
+super: true
+name: Admin
+avatar: sujal-foods-official-logo.png
+id: 5a6fe8fe-e4a8-412c-9968-06caf27ccfa8
+password_hash: $2y$10$5Pi4zlEUWkbUa5Gj9fUp1OkiAPMzgttnRMaF5Uoa1pzuoA8z4lqca
+preferences:
+  collections:
+    brands:
+      after_save: continue_editing
+    pages:
+      after_save: continue_editing
+  forms:
+    export_inquiry:
+      columns:
+        - datestamp
+        - name
+        - present_distribution_infrastructure
+        - company_name
+        - company_address
+        - city
+        - country
+        - phone
+        - cell_number
+        - email
+        - website
+        - subject
+        - detail
+    subcribe:
+      columns:
+        - datestamp
+        - email
+    contact_us:
+      columns:
+        - datestamp
+        - full_name
+        - email
+        - phone_number
+        - message_text
+  assets:
+    assets:
+      per_page: 500
+      mode: grid

@@ -1,0 +1,344 @@
+<section class="content-section product-detail-section"
+{{if multiple_product == "Yes" }}
+{{multi_background}}
+    {{if first}}
+    style="background: url({{ url }}) no-repeat top; background-size: 100%"
+    {{/if}}
+    {{/multi_background}}
+    {{ else }}
+      style="background: url({{ background_image }}) no-repeat top; background-size: 100% ;"
+    {{/if}}
+    >
+    <div class="hidden" id="background-brands">
+        {{multi_background}}
+            <div class="background-single" data-position="" data-url="{{url}}">
+            </div>
+        {{/multi_background}}
+    </div>
+    <div class="container">
+        <div class="product-inner-container">
+            <div class="product-top-area">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="product-detail-slider owl-carousel owl-theme">
+
+                            {{ multiple_brand_images }}
+                            <div class="item">
+                                <img src="{{ url }}" alt="{{ alt }}">
+                            </div>
+
+                            {{ /multiple_brand_images }}
+                            <!-- <div class="item">
+                                <img src="/sujal_assets/images/brands/products/chocofun.png" alt="">
+                            </div>
+                            <div class="item">
+                                <img src="/sujal_assets/images/brands/products/chocofun.png" alt="">
+                            </div>
+                            <div class="item">
+                                <img src="/sujal_assets/images/brands/products/chocofun.png" alt="">
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+                        <div class="side-icon-list right-side">
+                            <div class="section-title  mb-2 text-left">
+                                <h1 class="mb-2">{{title}}</h1>
+                            </div>
+                            <div class="mb-2 text-left">
+                                <div class="brand-desc">
+                                    <p>
+                                        {{content}}
+                                    </p>
+                                    <!-- <p>Today, Chocofun has able to create a separate industry for wafer segment itself and became confectionery icon of the country in no time. It is the dominant player in the market with overwhelming market share.</p>
+                      <p>The brand is unanimously popular amongst teens and equally liked by other age group as well. The brand signifies its proposition from its name itself. Being chocofun is all about chocolate and all different kind of fun that it incubates.</p>
+                      <p>It is packaged in pleasing red and yellow color, branding in sky blue color and finished in metalized air and moisture proof packaging. It is available in all the retail outlets across the country.</p> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="product-middle-area">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h4>SKU:</h4>
+                             {{if multiple_product == "Yes" }}
+                             {{multi_nutritional_value}}
+                        <div class="brand-desc mb-5 brand-nutritional-value {{if !first}} d-none {{/if}}">
+                            <table class="table-striped table-responsive-stack mb-5">
+                                {{ sku }}
+                                <tr>
+                                    <td><strong>{{ name }}</strong></td>
+                                    <td>{{ description }}</td>
+                                </tr>
+                                {{ /sku }}
+                                {{multi_background}}
+                            </table>
+                        </div>
+                        {{/multi_nutritional_value}}
+                        {{else}}
+                        <div class="brand-desc mb-5 brand-nutritional-value">
+                            <table class="table-striped table-responsive-stack mb-5">
+                                {{ sku }}
+                                <tr>
+                                    <td><strong>{{ name }}</strong></td>
+                                    <td>{{ description }}</td>
+                                </tr>
+                                {{ /sku }}
+                                {{multi_background}}
+                            </table>
+                        </div>
+                        {{/if}}
+
+                        <div class="side-icon-list">
+                            <h4>Ingredients:</h4>
+                             {{if multiple_product == "Yes" }}
+                                {{multi_ingredients}}
+                                    <div class="brand-desc brand-ingredients-value {{if !first}} d-none {{/if}}" >
+                                        <p> {{ingredients}}</p>
+                                    </div>
+                                {{/multi_ingredients}}
+                            {{else}}
+                            <div class="brand-desc ingredients-value">
+                                <p> {{ingredients}}</p>
+                            </div>
+                              {{/if}}
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+
+                        <div class="side-icon-list right-side">
+                             {{ if !(nutritional_values | is_empty ) }}
+                            <h4>Nutritional Values:</h4>
+                                 {{if multiple_product == "Yes" }}
+                             {{multi_nutritional_value}}
+                            <table class="table-striped table-responsive-stack mb-5 brand-nutritional-values {{if !first}} d-none {{/if}}">
+
+                                {{ nutritional_values }}
+                                <tr>
+                                    <td><strong>{{ name }}</strong></td>
+                                    <td>{{ description }}</td>
+                                </tr>
+                                {{ /nutritional_values }}
+                              
+                                <tr>
+                                    <td> </td>
+                                    <td>Approximate Value</td>
+                                </tr>
+                            </table>
+                            {{/multi_nutritional_value}}
+                            {{else}}
+                              <table class="table-striped table-responsive-stack mb-5">
+
+                                {{ nutritional_values }}
+                                <tr>
+                                    <td><strong>{{ name }}</strong></td>
+                                    <td>{{ description }}</td>
+                                </tr>
+                                {{ /nutritional_values }}
+                              
+                                <tr>
+                                    <td> </td>
+                                    <td>Approximate Value</td>
+                                </tr>
+                            </table>
+                            {{/if}}
+                            {{ /if }}
+                             {{ if find_us_facebook || find_us_instagram || find_us_youtube  }}
+                            <h4>FIND US</h4>
+                          
+                            <ul class="social-media">
+                                {{ if find_us_facebook }}
+                                <li><a href="{{find_us_facebook}}" class="facebook" target="_blank"><i class="fab fa-facebook-f"></i>
+                                    </a></li>
+                                {{ /if}}
+                                {{ if find_us_instagram }}
+                                <li><a href="{{find_us_instagram}}" class="instagram" target="_blank"><i class="fab fa-instagram"></i> </a></li>
+                                {{ /if}}
+                                {{ if find_us_youtube }}
+                                <li><a href="{{find_us_youtube}}" class="youtube" target="_blank"><i class="fab fa-youtube"></i> </a></li>
+                                {{ /if}}
+                                <!-- <li><a href="#" class="twitter"><i class="fab fa-twitter"></i> </a></li> -->
+                            </ul>
+                              {{/if}}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end content-section -->
+<section class="content-section product-bottom-area" data-background="#f5f5f5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="section-title text-center">
+                    <!-- <h6>DON’T MISS THE OPPORTUNITY</h6>
+                <h2>Women To Watch</h2> -->
+                    <!-- <h6>Let's Explore Together</h6> -->
+                    <h2>{{ brand_type }} {{ title }} {{ /brand_type }}</h2>
+                </div>
+                <!-- end section-title -->
+            </div>
+        </div>
+        <!-- end row -->
+        
+        
+            {{ collection:brands :id:isnt="id"  :taxonomy:brand_type="brand_type" as="brands" }}
+            {{if (brands| count) < 3}}
+            <div class="row justify-content-center">
+                {{brands}}
+                <div class="col-sm-3">
+                <div class="item">
+                    <a href="{{url}}" class="related-product-box">
+                        {{ multiple_brand_images }}
+                        {{ if first }}
+                        <img src="{{url}}" alt="">
+                        {{/if}}
+                        {{ /multiple_brand_images }}    
+                    </a>
+                </div>
+             
+                </div>
+                   {{/brands}}
+            </div>
+            {{/if}}
+
+            {{ /collection:brands }}
+
+       
+
+           {{ collection:brands :id:isnt="id"  :taxonomy:brand_type="brand_type" as="brands" }}
+            {{if (brands| count) > 3}}
+             <div class="related-brands-slider owl-carousel owl-theme">
+                  {{brands}}
+                 <div class="item">
+                <a href="{{url}}" class="related-product-box">
+                    {{ multiple_brand_images }}
+                    {{ if first }}
+                    <img src="{{url}}" alt="">
+                    {{/if}}
+                    {{ /multiple_brand_images }}
+                </a>
+                </div>
+                {{/brands}}
+            </div>
+           {{/if}}
+            {{ /collection:brands }}
+          
+    </div>
+    <!-- end container -->
+</section>
+
+
+{{section:scripts}}
+<script type="text/javascript">
+   var owl =  $('.product-detail-slider').owlCarousel({
+      loop: true,
+      nav: true,
+      dots: false,
+      autoplay: true,
+      autoHeight: true,
+      // animateOut: 'fadeOut',
+      navText: ["<i class='far fa-chevron-left'></i>", "<i class='far fa-chevron-right'></i>"],
+      autoplayHoverPause: true,
+      autoplayTimeout: 10000,
+      responsive: {
+        0: {
+          items: 1
+        },
+        600: {
+          items: 1
+        },
+        700: {
+          items: 1
+        },
+        1000: {
+          items: 1
+        },
+        1200: {
+          items: 1
+        }
+      }
+    });
+    {{if multiple_product == "Yes" }}
+    owl.on('changed.owl.carousel', function(e) {
+        if (e.item) {
+                var index = e.item.index - 1;
+                var count = e.item.count;
+                if (index > count) {
+                    index -= count;
+                }
+                if (index <= 0) {
+                    index += count;
+                }
+               if($('.background-single').eq(index-1).length > 0){
+                   var backgroundImage = $('.background-single').eq(index-1).data('url');
+                   $('.brand-nutritional-value').addClass('d-none');
+                   $('.brand-nutritional-value').eq(index-1).removeClass('d-none');
+                $('.brand-ingredients-value').addClass('d-none');
+                   $('.brand-ingredients-value').eq(index-1).removeClass('d-none');
+                   
+                $('.brand-nutritional-values').addClass('d-none');
+                   $('.brand-nutritional-values').eq(index-1).removeClass('d-none');
+                   
+                   $('.product-detail-section').attr("style", `background:url(${backgroundImage}) no-repeat top; background-size:100%;` );
+                    $('.product-detail-section').css({
+                        'background' : `url(${backgroundImage}) no-repeat top `,
+                        'background-size' :`100% `
+                        });
+                //    $('.product-detail-section').css('background',`url(${backgroundImage}) no-repeat top`);
+                //      $('.product-detail-section').css('background-size',`100%`);
+               }else{
+                   
+                  var backgroundImage = $('.background-single').eq(0).data('url');
+                    $('.product-detail-section').css({
+                        'background' : `url(${backgroundImage}) no-repeat top`,
+                        'background-size' :`100% `
+                        });
+                        $('.brand-nutritional-value').addClass('d-none');
+                   $('.brand-nutritional-value').eq(0).removeClass('d-none');
+                $('.brand-ingredients-value').addClass('d-none');
+                   $('.brand-ingredients-value').eq(0).removeClass('d-none');
+                    $('.brand-nutritional-values').addClass('d-none');
+                   $('.brand-nutritional-values').eq(0).removeClass('d-none');
+                //    $('.product-detail-section').css('background',`url(${backgroundImage}) no-repeat top`);
+                //      $('.product-detail-section').css('background-size',`100%`);
+               }
+            }
+           
+  });
+   {{/if}}
+    $('.related-brands-slider').owlCarousel({
+      loop: false,
+      margin: 20,
+      nav: true,
+      dots: false,
+      autoplay: true,
+      animateOut: 'fadeOut',
+      navText: ["<i class='far fa-chevron-left'></i>", "<i class='far fa-chevron-right'></i>"],
+      responsive: {
+        0: {
+          items: 1
+        },
+        600: {
+          items: 2
+        },
+        700: {
+          items: 2
+        },
+        1000: {
+          items: 3
+        },
+        1200: {
+          items: 4
+        }
+      }
+    });
+
+    
+  </script>
+{{/section:scripts}}

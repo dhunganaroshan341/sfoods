@@ -1,0 +1,53 @@
+<section class="page-header" data-background="#f0efe9">
+    <div class="inner">
+        <!-- <svg width="580" height="400" class="svg-morph">
+            <path id="svg_morph"
+              d="m261,30.4375c0,0 114,6 151,75c37,69 37,174 6,206.5625c-31,32.5625 -138,11.4375 -196,-19.5625c-58,-31 -86,-62 -90,-134.4375c12,-136.5625 92,-126.5625 129,-127.5625z" />
+          </svg> -->
+        <h1>{{title}}</h1>
+    </div>
+    <!-- end inner -->
+</section>
+{{ replicator_field }}
+{{ if count %2 == 0}}
+<section class="content-section production-quality-single-card" data-background="#f0efe9">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="side-list left">
+                    <div class="text-box  mb-2">
+                        <h3>{{repeater_title}}</h3>
+                    </div>
+                    {{description}}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <figure class="image-box right-side" data-scroll data-scroll-speed="-1"> <img src="{{image}}"
+                        alt="{{image:alt}}"> </figure>
+            </div>
+        </div>
+    </div>
+</section>
+{{ else }}
+
+<section class="content-section production-quality-single-card">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-4">
+                <figure class="image-box" data-scroll data-scroll-speed="-1"> <img src="{{image}}" alt="{{image:alt}}">
+                </figure>
+            </div>
+            <div class="col-lg-8">
+                <div class="side-list right">
+                    <div class="text-box  mb-2">
+                        <h3>{{repeater_title}}</h3>
+                    </div>
+                    {{description}}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ /if }}
+{{/replicator_field}}
+<!-- end content-section -->

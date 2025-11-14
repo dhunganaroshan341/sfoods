@@ -1,0 +1,122 @@
+<!-- ✅ Preloader Partial -->
+<div id="sujal-preloader">
+    <div class="loader-circle"></div>
+    <img src="/sujal_assets/images/preloader.png" alt="Sujal Foods" class="loader-icon">
+</div>
+
+<style>
+    /* Fullscreen preloader */
+    #sujal-preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    /* Sujal icon */
+    .loader-icon {
+        width: 80px;
+        height: 80px;
+        z-index: 2;
+        position: relative;
+        object-fit: contain;
+        /* maintain aspect ratio */
+    }
+
+    /* Rotating red circle */
+    .loader-circle {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border: 4px solid transparent;
+        border-top: 4px solid #e60000;
+        /* Sujal red */
+        border-radius: 50%;
+        animation: spin 0.5s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const $slider = $(".home-main-slider");
+
+        // ✅ Initialize once
+        $slider.owlCarousel({
+            items: 1,
+            loop: true,
+            autoplay: true,
+            autoplayTimeout: 6000,
+            autoplayHoverPause: true,
+            nav: false,
+            dots: false,
+            video: true,
+            animateOut: "fadeOut",
+            smartSpeed: 800,
+            autoHeight: false,
+        });
+
+        // ✅ Fix height once
+        const stabilizeHeight = () => {
+            $(".home-main-slider .owl-item, .home-main-slider .item").css("min-height", "100vh");
+        };
+        stabilizeHeight();
+
+        // ✅ Handle video loading only once
+        document.querySelectorAll(".video-item video").forEach((video) => {
+            const wrapper = video.closest(".video-responsive");
+            const placeholder = wrapper.querySelector(".video-placeholder");
+
+            const hidePlaceholder = () => {
+                wrapper.classList.add("video-loaded");
+            };
+
+            video.addEventListener("loadeddata", hidePlaceholder);
+            setTimeout(hidePlaceholder, 2000); // safety fadeout if load delays
+        });
+
+        // ✅ Prevent placeholder reappearing on clones
+        const fixClones = () => {
+            document.querySelectorAll(".owl-item.cloned .video-item").forEach((item) => {
+                const wrapper = item.querySelector(".video-responsive");
+                if (wrapper) wrapper.classList.add("video-loaded");
+            });
+            stabilizeHeight();
+        };
+
+        // Run once after init
+        $slider.on("initialized.owl.carousel", fixClones);
+        $slider.on("translated.owl.carousel", fixClones);
+        $slider.on("resized.owl.carousel", stabilizeHeight);
+
+        // ✅ Smooth navigation
+        document.querySelector(".banner-prev")?.addEventListener("click", () =>
+            $slider.trigger("prev.owl.carousel")
+        );
+        document.querySelector(".banner-next")?.addEventListener("click", () =>
+            $slider.trigger("next.owl.carousel")
+        );
+
+        // ✅ Bonus: stop white flash when looping
+        const preventWhiteFlash = () => {
+            $(".owl-stage-outer").css("background", "#000");
+            $(".home-main-slider").css("background", "#000");
+        };
+        preventWhiteFlash();
+    });
+</script>

@@ -1,0 +1,16 @@
+title: 'Home Banner'
+fields:
+  -
+    handle: home_banner_images
+    field:
+      mode: list
+      container: assets
+      restrict: false
+      allow_uploads: true
+      show_filename: true
+      display: 'Home Banner Images'
+      type: assets
+      icon: assets
+      listable: hidden
+      instructions_position: above
+      read_only: false

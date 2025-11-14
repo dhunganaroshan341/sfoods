@@ -1,0 +1,359 @@
+<section class="home-main-slider">
+    <div class="slider-wrapper">
+        {{ home_banner_images }}
+        {{ if first }}
+        <div class="item">
+            <div class="video-responsive">
+                <video src="{{url}}" width="100%" height="1080" loop autoplay playsinline muted preload="auto"></video>
+            </div>
+        </div>
+        {{else}}
+        <div class="item">
+            <img src="{{url}}" alt="{{alt}}">
+        </div>
+        {{ /if }}
+        {{ /home_banner_images }}
+
+        <!-- Static Fallback Items (if no dynamic content) -->
+        <!-- <div class="item">
+            <div class="video-responsive">
+                <video src="/sujal_assets/videos/chocofun-1920-1080.mp4" width="100%" height="1080" loop autoplay playsinline muted preload="auto"></video>
+            </div>
+        </div>
+        <div class="item">
+            <img src="/sujal_assets/images/Chocofun-Big-yellow.jpg" alt="">
+        </div>
+        <div class="item">
+            <img src="/sujal_assets/images/Chocofun-Rolls-slider.jpg" alt="">
+        </div> -->
+    </div>
+
+    <!-- Navigation Controls -->
+    <button class="slider-nav slider-prev" aria-label="Previous">‹</button>
+    <button class="slider-nav slider-next" aria-label="Next">›</button>
+
+    <!-- Dots Navigation -->
+    <div class="slider-dots"></div>
+</section>
+<!-- end slider -->
+
+<style>
+    /* Main Slider Container */
+    .home-main-slider {
+        position: relative;
+        height: 80vh;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .slider-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .home-main-slider .item {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 80vh;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.8s ease-in-out, visibility 0.8s;
+    }
+
+    .home-main-slider .item.active {
+        opacity: 1;
+        visibility: visible;
+        z-index: 2;
+    }
+
+    /* Video Styles */
+    .video-responsive {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .video-responsive video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Image Styles */
+    .home-main-slider .item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Navigation Arrows */
+    .slider-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        font-size: 2.5rem;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        opacity: 0.8;
+        line-height: 1;
+    }
+
+    .slider-nav:hover {
+        background: rgba(230, 0, 0, 0.8);
+        border-color: #e60000;
+        opacity: 1;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .slider-nav:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+
+    .slider-prev {
+        left: 20px;
+    }
+
+    .slider-next {
+        right: 20px;
+    }
+
+    /* Dots Navigation */
+    .slider-dots {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 10;
+    }
+
+    .slider-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .slider-dot:hover {
+        background: rgba(255, 255, 255, 0.8);
+        transform: scale(1.2);
+    }
+
+    .slider-dot.active {
+        background: #e60000;
+        border-color: white;
+        transform: scale(1.3);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .home-main-slider {
+            height: 250px;
+        }
+
+        .home-main-slider .item {
+            height: 250px;
+        }
+
+        .slider-nav {
+            width: 45px;
+            height: 45px;
+            font-size: 1.8rem;
+        }
+
+        .slider-prev {
+            left: 10px;
+        }
+
+        .slider-next {
+            right: 10px;
+        }
+
+        .slider-dots {
+            bottom: 15px;
+            gap: 8px;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+        }
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) and (min-width: 769px) {
+        .home-main-slider {
+            height: 60vh;
+        }
+
+        .home-main-slider .item {
+            height: 60vh;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const slider = document.querySelector('.home-main-slider');
+        if (!slider) return;
+
+        const items = slider.querySelectorAll('.item');
+        const dotsContainer = slider.querySelector('.slider-dots');
+        const prevBtn = slider.querySelector('.slider-prev');
+        const nextBtn = slider.querySelector('.slider-next');
+
+        if (items.length === 0) return;
+
+        let currentIndex = 0;
+        let isTransitioning = false;
+        let autoplayInterval;
+
+        // Initialize first slide
+        items[0].classList.add('active');
+
+        // Create dots
+        items.forEach((_, index) => {
+            const dot = document.createElement('span');
+            dot.classList.add('slider-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = dotsContainer.querySelectorAll('.slider-dot');
+
+        // Hide controls if only one slide
+        if (items.length === 1) {
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+            dotsContainer.style.display = 'none';
+            return; // No need for slider functionality
+        }
+
+        function goToSlide(index) {
+            if (isTransitioning || index === currentIndex) return;
+            isTransitioning = true;
+
+            // Stop all videos
+            items.forEach(item => {
+                const video = item.querySelector('video');
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+            });
+
+            // Remove active from current
+            items[currentIndex].classList.remove('active');
+
+            // Set new index
+            currentIndex = index;
+
+            // Add active to new slide
+            items[currentIndex].classList.add('active');
+
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+
+            // Play video if exists
+            const currentVideo = items[currentIndex].querySelector('video');
+            if (currentVideo) {
+                setTimeout(() => {
+                    currentVideo.play().catch(err => console.log('Video autoplay prevented'));
+                }, 100);
+            }
+
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 800);
+        }
+
+        function nextSlide() {
+            const next = (currentIndex + 1) % items.length;
+            goToSlide(next);
+        }
+
+        function prevSlide() {
+            const prev = (currentIndex - 1 + items.length) % items.length;
+            goToSlide(prev);
+        }
+
+        // Navigation events
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slider.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchStartX - touchEndX > swipeThreshold) nextSlide();
+            if (touchEndX - touchStartX > swipeThreshold) prevSlide();
+        }
+
+        // Autoplay (6 seconds)
+        function startAutoplay() {
+            autoplayInterval = setInterval(nextSlide, 6000);
+        }
+
+        function stopAutoplay() {
+            clearInterval(autoplayInterval);
+        }
+
+        // Pause autoplay on hover (desktop only)
+        if (window.matchMedia("(hover: hover)").matches) {
+            slider.addEventListener('mouseenter', stopAutoplay);
+            slider.addEventListener('mouseleave', startAutoplay);
+        }
+
+        // Start autoplay
+        startAutoplay();
+
+        // Play first video if exists
+        const firstVideo = items[0].querySelector('video');
+        if (firstVideo) {
+            setTimeout(() => {
+                firstVideo.play().catch(err => console.log('Video autoplay prevented'));
+            }, 100);
+        }
+    });
+</script>

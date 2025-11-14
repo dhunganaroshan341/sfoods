@@ -1,0 +1,10 @@
+title: 'Export Inquiry'
+email:
+  -
+    to: surya.baidhya@sujal.com.np
+    html: emailTemplate/export
+    subject: 'Export Inquiry'
+  -
+    to: info@realminfotek.com
+    subject: 'Export Inquiry'
+    html: emailTemplate/export
